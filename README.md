@@ -55,26 +55,6 @@ Xem bản build:
 npm run preview
 ```
 
-## Deploy
-
-Repo này đã có GitHub Actions workflow tại `.github/workflows/deploy.yml` để deploy lên GitHub Pages.
-
-Các bước trên GitHub:
-
-1. Vào repository `JunnDung/csharp-cheat-sheet`.
-2. Mở `Settings` → `Pages`.
-3. Ở `Build and deployment`, chọn `Source: GitHub Actions`.
-4. Push code lên branch `main`.
-5. Đợi workflow `Deploy to GitHub Pages` chạy xong trong tab `Actions`.
-
-URL sau khi deploy:
-
-```txt
-https://junndung.github.io/csharp-cheat-sheet/
-```
-
-Build ra thư mục `dist/`, có thể deploy lên GitHub Pages, Vercel hoặc Netlify.
-
 ## Cấu trúc thư mục
 
 ```txt
