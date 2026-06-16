@@ -86,7 +86,6 @@ Xem bản build:
 npm run preview
 ```
 
-<<<<<<< HEAD
 ## Deploy
 
 Dự án đã có workflow tại:
@@ -97,17 +96,9 @@ Dự án đã có workflow tại:
 
 Mỗi khi push lên branch `main`, GitHub Actions sẽ tự build và deploy website lên GitHub Pages.
 
-Nếu cần bật Pages lần đầu:
-
-1. Vào repository `JunnDung/csharp-cheat-sheet`.
-2. Mở `Settings` -> `Pages`.
-3. Ở `Build and deployment`, chọn `Source: GitHub Actions`.
-4. Vào tab `Actions` để theo dõi workflow deploy.
-
 ## Cấu Trúc Thư Mục
 =======
 ## Cấu trúc thư mục
->>>>>>> 63c66d1fac018a8768e9626d1e13153693ce2807
 
 ```txt
 src/content/docs/
