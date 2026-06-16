@@ -65,12 +65,71 @@ Console.WriteLine($"{name} - {age} tuổi");
 Console.WriteLine("Không cần class Program khi viết app nhỏ.");
 ```
 
+## Namespace dạng file-scoped
+
+```csharp
+namespace MyApp.Models;
+
+public class User
+{
+    public string Name { get; set; } = "";
+}
+```
+
+## `using` thường gặp
+
+| Namespace | Hay dùng cho |
+| --- | --- |
+| `System` | Console, DateTime, Exception |
+| `System.Collections.Generic` | `List<T>`, `Dictionary<TKey,TValue>` |
+| `System.Linq` | LINQ |
+| `System.IO` | File, Directory, Path |
+| `System.Text.Json` | JSON |
+| `System.Threading.Tasks` | `Task`, async |
+
+## Entry point hiện đại
+
+```csharp
+await RunAsync();
+
+static async Task RunAsync()
+{
+    await File.WriteAllTextAsync("hello.txt", "Hello");
+}
+```
+
+## Comment XML cho public API
+
+```csharp
+/// <summary>
+/// Tính tổng hai số nguyên.
+/// </summary>
+int Add(int a, int b) => a + b;
+```
+
+## Quy ước đặt tên nhanh
+
+| Thành phần | Quy ước | Ví dụ |
+| --- | --- | --- |
+| Class/Method/Property | PascalCase | `ProductService` |
+| Local variable/parameter | camelCase | `productName` |
+| Interface | Bắt đầu bằng `I` | `IRepository` |
+| Constant | PascalCase | `MaxRetryCount` |
+
 ## Lỗi thường gặp
 
 - Quên dấu `;` ở cuối câu lệnh.
 - Viết sai hoa/thường: `console.writeline` không đúng.
 - Dùng `Console.ReadLine()` nhưng quên xử lý giá trị có thể là `null`.
+- Đặt namespace không khớp thư mục làm code khó tìm.
+- Quên `using` nên compiler báo không tìm thấy type.
+
+## Tham khảo chính thức
+
+- [C# keywords - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/)
+- [Top-level statements - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/program-structure/top-level-statements)
+- [Coding conventions - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/coding-conventions)
 
 ## Từ khóa tìm kiếm
 
-`syntax`, `cú pháp`, `using`, `namespace`, `class`, `Main`, `Console.WriteLine`, `Console.ReadLine`, `comment`, `top-level statements`
+`syntax`, `cú pháp`, `using`, `namespace`, `file-scoped namespace`, `class`, `Main`, `entry point`, `Console.WriteLine`, `Console.ReadLine`, `comment`, `XML comment`, `top-level statements`, `coding convention`

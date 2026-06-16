@@ -64,12 +64,73 @@ button.Click();
 | `Predicate<T>` | Nhận T, trả bool |
 | `event` | Cơ chế publish/subscribe |
 
+## EventHandler chuẩn .NET
+
+```csharp
+class Downloader
+{
+    public event EventHandler<string>? Completed;
+
+    public void Finish(string fileName)
+    {
+        Completed?.Invoke(this, fileName);
+    }
+}
+```
+
+```csharp
+var downloader = new Downloader();
+downloader.Completed += (sender, fileName) =>
+{
+    Console.WriteLine($"Done: {fileName}");
+};
+```
+
+## Subscribe và unsubscribe
+
+```csharp
+void OnClicked()
+{
+    Console.WriteLine("Clicked");
+}
+
+button.Clicked += OnClicked;
+button.Clicked -= OnClicked;
+```
+
+## Closure
+
+Lambda có thể dùng biến bên ngoài scope.
+
+```csharp
+int threshold = 10;
+var largeNumbers = numbers.Where(n => n > threshold);
+```
+
+## Chọn loại delegate
+
+| Nhu cầu | Dùng |
+| --- | --- |
+| Có return | `Func<...>` |
+| Không return | `Action<...>` |
+| Điều kiện true/false | `Predicate<T>` |
+| Event .NET chuẩn | `EventHandler` / `EventHandler<TEventArgs>` |
+| Cần tên rõ trong domain | `delegate` tự định nghĩa |
+
 ## Lỗi thường gặp
 
 - Invoke event không kiểm tra null.
 - Lambda quá dài, nên tách method có tên.
 - Nhầm `Func` có return với `Action` không return.
+- Quên unsubscribe event với object sống lâu, dễ gây giữ reference không mong muốn.
+- Capture biến loop sai kỳ vọng trong lambda.
+
+## Tham khảo chính thức
+
+- [Delegates - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/delegates/)
+- [Events - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/events/)
+- [Lambda expressions - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions)
 
 ## Từ khóa tìm kiếm
 
-`delegate`, `event`, `lambda`, `biểu thức lambda`, `Func`, `Action`, `Predicate`, `callback`, `publish subscribe`
+`delegate`, `event`, `EventHandler`, `lambda`, `biểu thức lambda`, `Func`, `Action`, `Predicate`, `closure`, `callback`, `publish subscribe`, `unsubscribe`

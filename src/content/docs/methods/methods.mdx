@@ -76,12 +76,74 @@ bool IsAdult(int age) => age >= 18;
 | `ref` | Truyền biến để method sửa trực tiếp |
 | `out` | Method bắt buộc gán giá trị đầu ra |
 
+## Signature và overload
+
+Method signature gồm tên method và danh sách parameter. Return type không đủ để overload.
+
+```csharp
+int Find(string keyword) => 1;
+int Find(string keyword, bool ignoreCase) => 2;
+
+// Không hợp lệ nếu chỉ khác return type:
+// string Find(string keyword) => keyword;
+```
+
+## `params`
+
+Dùng khi số lượng argument linh hoạt.
+
+```csharp
+int Sum(params int[] numbers)
+{
+    return numbers.Sum();
+}
+
+Console.WriteLine(Sum(1, 2, 3));
+```
+
+## Local function
+
+Dùng helper nhỏ chỉ phục vụ một method.
+
+```csharp
+int Calculate(int x)
+{
+    return Square(x) + 10;
+
+    static int Square(int n) => n * n;
+}
+```
+
+## Guard clause
+
+Giúp method bớt lồng `if`.
+
+```csharp
+void SendEmail(string email)
+{
+    if (string.IsNullOrWhiteSpace(email))
+    {
+        throw new ArgumentException("Email is required");
+    }
+
+    Console.WriteLine($"Send to {email}");
+}
+```
+
 ## Lỗi thường gặp
 
 - Method có kiểu trả về nhưng quên `return`.
 - Lạm dụng `ref`, làm code khó đoán.
 - Overload quá nhiều khiến API khó đọc.
+- Dùng optional parameter trong public API rồi đổi default value mà quên client đã compile với giá trị cũ.
+- Method làm quá nhiều việc; nên tách theo một trách nhiệm.
+
+## Tham khảo chính thức
+
+- [Methods - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/methods)
+- [Method parameters - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/method-parameters)
+- [Local functions - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/local-functions)
 
 ## Từ khóa tìm kiếm
 
-`method`, `function`, `hàm`, `parameter`, `tham số`, `optional parameter`, `named argument`, `overloading`, `ref`, `out`, `expression-bodied`
+`method`, `function`, `hàm`, `parameter`, `tham số`, `optional parameter`, `named argument`, `overloading`, `signature`, `params`, `ref`, `out`, `local function`, `guard clause`, `expression-bodied`

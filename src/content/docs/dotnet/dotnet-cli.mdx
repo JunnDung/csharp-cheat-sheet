@@ -48,12 +48,52 @@ dotnet test
 | `dotnet clean` | Xóa output build |
 | `dotnet watch run` | Tự chạy lại khi code đổi |
 
+## Tạo project phổ biến
+
+```bash
+dotnet new console -n Demo.Console
+dotnet new classlib -n Demo.Core
+dotnet new webapi -n Demo.Api
+dotnet new xunit -n Demo.Tests
+dotnet new sln -n Demo
+```
+
+## Quản lý solution
+
+```bash
+dotnet sln add Demo.Console/Demo.Console.csproj
+dotnet sln add Demo.Tests/Demo.Tests.csproj
+dotnet add Demo.Tests/Demo.Tests.csproj reference Demo.Core/Demo.Core.csproj
+```
+
+## Publish
+
+```bash
+dotnet publish -c Release -o ./publish
+```
+
+## Tool local
+
+```bash
+dotnet new tool-manifest
+dotnet tool install dotnet-ef
+dotnet tool run dotnet-ef -- --help
+```
+
 ## Lỗi thường gặp
 
 - Cài runtime nhưng chưa cài SDK.
 - Chạy lệnh ở sai thư mục, không có file `.csproj`.
 - Quên restore package sau khi clone project.
+- Không commit `.config/dotnet-tools.json` khi dùng local tool.
+- Build Debug rồi deploy nhầm thay vì `Release`.
+
+## Tham khảo chính thức
+
+- [.NET CLI overview - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/tools/)
+- [dotnet new - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-new)
+- [dotnet publish - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-publish)
 
 ## Từ khóa tìm kiếm
 
-`dotnet cli`, `.NET CLI`, `dotnet new`, `dotnet run`, `dotnet build`, `dotnet test`, `dotnet add package`, `dotnet restore`, `SDK`, `NuGet`
+`dotnet cli`, `.NET CLI`, `dotnet new`, `dotnet run`, `dotnet build`, `dotnet publish`, `dotnet test`, `dotnet add package`, `dotnet restore`, `dotnet sln`, `dotnet tool`, `SDK`, `NuGet`

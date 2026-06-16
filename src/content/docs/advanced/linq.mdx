@@ -66,12 +66,98 @@ foreach (var group in groups)
 }
 ```
 
+## Query syntax vs Method syntax
+
+```csharp
+var query =
+    from p in products
+    where p.Price > 100000
+    orderby p.Price descending
+    select p.Name;
+```
+
+```csharp
+var sameQuery = products
+    .Where(p => p.Price > 100000)
+    .OrderByDescending(p => p.Price)
+    .Select(p => p.Name);
+```
+
+| Cách | Khi dùng |
+| --- | --- |
+| Method syntax | Phổ biến, chain ngắn, hợp với fluent API |
+| Query syntax | Dễ đọc với `join`, nhiều `from`, group phức tạp |
+
+## Deferred execution
+
+Query chưa chạy cho tới khi enumerate.
+
+```csharp
+var query = products.Where(p => p.Price > 100000);
+
+products.Add(new Product("Monitor", 2500000, "Tech"));
+
+var result = query.ToList(); // Monitor được tính vào kết quả
+```
+
+| Chạy ngay | Chạy lười |
+| --- | --- |
+| `ToList`, `ToArray`, `Count`, `Sum`, `FirstOrDefault` | `Where`, `Select`, `OrderBy`, `GroupBy` |
+
+## `IEnumerable` vs `IQueryable`
+
+| Kiểu | Thường gặp ở đâu | Ghi nhớ |
+| --- | --- | --- |
+| `IEnumerable<T>` | Collection trong memory | LINQ chạy trong app |
+| `IQueryable<T>` | EF Core/database | LINQ được dịch thành query |
+
+```csharp
+IQueryable<Product> query = db.Products
+    .Where(p => p.Price > 100000);
+
+List<Product> items = await query.ToListAsync();
+```
+
+## Phân trang
+
+```csharp
+int page = 2;
+int pageSize = 10;
+
+var items = products
+    .OrderBy(p => p.Name)
+    .Skip((page - 1) * pageSize)
+    .Take(pageSize)
+    .ToList();
+```
+
+## Join nhanh
+
+```csharp
+var orders = new[] { new { UserId = 1, Total = 100 } };
+var users = new[] { new { Id = 1, Name = "An" } };
+
+var result =
+    from o in orders
+    join u in users on o.UserId equals u.Id
+    select new { u.Name, o.Total };
+```
+
 ## Lỗi thường gặp
 
 - Dùng `SingleOrDefault` khi có thể có nhiều phần tử khớp.
 - Quên `ToList()` khi cần materialize kết quả.
 - Gọi nhiều LINQ trên database mà không để ý query sinh ra.
+- Gọi `ToList()` quá sớm làm query database bị kéo hết về memory.
+- Dùng method C# không dịch được sang SQL trong `IQueryable`.
+- Quên `OrderBy` trước `Skip`/`Take` khi phân trang.
+
+## Tham khảo chính thức
+
+- [Language Integrated Query - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/linq/)
+- [Query expression basics - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/linq/get-started/query-expression-basics)
+- [LINQ and strings - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/linq/how-to-query-strings)
 
 ## Từ khóa tìm kiếm
 
-`LINQ`, `lọc danh sách`, `Where`, `Select`, `OrderBy`, `ThenBy`, `FirstOrDefault`, `SingleOrDefault`, `Any`, `All`, `Count`, `Sum`, `GroupBy`, `Distinct`, `Take`, `Skip`
+`LINQ`, `lọc danh sách`, `Where`, `Select`, `OrderBy`, `OrderByDescending`, `ThenBy`, `FirstOrDefault`, `SingleOrDefault`, `Any`, `All`, `Count`, `Sum`, `GroupBy`, `Distinct`, `Take`, `Skip`, `Join`, `IEnumerable`, `IQueryable`, `deferred execution`, `query syntax`, `method syntax`, `pagination`

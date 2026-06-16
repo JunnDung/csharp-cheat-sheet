@@ -73,6 +73,57 @@ public record TodoDto(int Id, string Title, bool Done);
 | Status Code | `200`, `201`, `400`, `404`, `500` |
 | Swagger | UI test API |
 
+## HTTP method nhanh
+
+| Method | Dùng để | Ví dụ route |
+| --- | --- | --- |
+| `GET` | Lấy dữ liệu | `GET /products` |
+| `POST` | Tạo mới | `POST /products` |
+| `PUT` | Cập nhật toàn bộ | `PUT /products/1` |
+| `PATCH` | Cập nhật một phần | `PATCH /products/1` |
+| `DELETE` | Xóa | `DELETE /products/1` |
+
+## Status code thường dùng
+
+| Code | Ý nghĩa | Helper |
+| --- | --- | --- |
+| `200` | OK | `Results.Ok(data)` |
+| `201` | Created | `Results.Created(url, data)` |
+| `204` | No Content | `Results.NoContent()` |
+| `400` | Bad Request | `Results.BadRequest(error)` |
+| `401` | Unauthorized | `Results.Unauthorized()` |
+| `403` | Forbidden | `Results.Forbid()` |
+| `404` | Not Found | `Results.NotFound()` |
+| `500` | Server Error | Không trả chi tiết lỗi nội bộ |
+
+## Dependency Injection
+
+```csharp
+builder.Services.AddScoped<IProductService, ProductService>();
+
+app.MapGet("/products", async (IProductService service) =>
+    Results.Ok(await service.GetAllAsync()));
+```
+
+| Lifetime | Khi dùng |
+| --- | --- |
+| `Singleton` | Một instance cho toàn app |
+| `Scoped` | Một instance mỗi request web |
+| `Transient` | Tạo mới mỗi lần inject |
+
+## Middleware order gợi ý
+
+```csharp
+app.UseExceptionHandler("/error");
+app.UseHttpsRedirection();
+app.UseRouting();
+app.UseAuthentication();
+app.UseAuthorization();
+app.MapControllers();
+```
+
+Thứ tự middleware quan trọng vì request đi qua pipeline theo thứ tự khai báo.
+
 ## Controller mẫu
 
 ```csharp
@@ -85,12 +136,37 @@ public class ProductsController : ControllerBase
 }
 ```
 
+## DTO và validation tối thiểu
+
+```csharp
+public record CreateProductRequest(string Name, decimal Price);
+
+app.MapPost("/products", (CreateProductRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name) || request.Price < 0)
+    {
+        return Results.BadRequest("Invalid product");
+    }
+
+    return Results.Created("/products/1", request);
+});
+```
+
 ## Lỗi thường gặp
 
 - Quên gọi `app.MapControllers()` khi dùng Controller.
 - Trả entity database trực tiếp thay vì DTO.
 - Thiếu status code rõ ràng cho lỗi validation/not found.
+- Đăng ký service sai lifetime, ví dụ inject `DbContext` vào singleton.
+- Đặt middleware authentication/authorization sai thứ tự.
+- Dùng Minimal API lớn nhưng không chia route group/service.
+
+## Tham khảo chính thức
+
+- [Minimal APIs overview - Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
+- [ASP.NET Core Middleware - Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/middleware/)
+- [Dependency injection in ASP.NET Core - Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/dependency-injection)
 
 ## Từ khóa tìm kiếm
 
-`ASP.NET Core`, `Minimal API`, `Controller`, `routing`, `middleware`, `dependency injection`, `DI`, `DTO`, `status code`, `Swagger`, `Web API`
+`ASP.NET Core`, `Minimal API`, `Controller`, `routing`, `route group`, `middleware`, `dependency injection`, `DI`, `service lifetime`, `DTO`, `validation`, `status code`, `Swagger`, `OpenAPI`, `Web API`

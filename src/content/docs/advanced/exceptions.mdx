@@ -65,12 +65,66 @@ throw new NotEnoughBalanceException("Số dư không đủ");
 | `throw` | Ném lỗi |
 | `Exception` | Lớp gốc của exception |
 
+## Catch filter
+
+```csharp
+try
+{
+    await CallApiAsync();
+}
+catch (HttpRequestException ex) when (ex.StatusCode == HttpStatusCode.NotFound)
+{
+    Console.WriteLine("Không tìm thấy tài nguyên");
+}
+```
+
+## `throw;` vs `throw ex;`
+
+```csharp
+catch (Exception ex)
+{
+    Log(ex);
+    throw; // giữ stack trace gốc
+}
+```
+
+## Exception phổ biến
+
+| Exception | Thường gặp khi |
+| --- | --- |
+| `ArgumentException` | Argument không hợp lệ |
+| `ArgumentNullException` | Argument null không được phép |
+| `InvalidOperationException` | Object đang ở trạng thái không thể xử lý |
+| `FormatException` | Parse sai định dạng |
+| `IndexOutOfRangeException` | Index ngoài phạm vi array |
+| `KeyNotFoundException` | Key không có trong Dictionary |
+| `TaskCanceledException` | Async task bị hủy/timeout |
+
+## Pattern `Try...`
+
+Khi lỗi là tình huống bình thường, dùng `Try...` thay vì exception.
+
+```csharp
+if (int.TryParse(input, out int age))
+{
+    Console.WriteLine(age);
+}
+```
+
 ## Lỗi thường gặp
 
 - `catch (Exception)` quá rộng rồi không log gì.
 - Dùng exception cho luồng logic bình thường.
 - `throw ex;` làm mất stack trace; dùng `throw;`.
+- Nuốt lỗi bằng `catch { }`.
+- Bắt exception quá xa nơi có thể xử lý.
+- Hiển thị trực tiếp stack trace cho user cuối.
+
+## Tham khảo chính thức
+
+- [Exception-handling statements - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/exception-handling-statements)
+- [Exceptions and exception handling - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/exceptions/)
 
 ## Từ khóa tìm kiếm
 
-`exception`, `xử lý lỗi`, `try`, `catch`, `finally`, `throw`, `custom exception`, `FormatException`, `ArgumentException`
+`exception`, `xử lý lỗi`, `try`, `catch`, `finally`, `throw`, `throw ex`, `catch filter`, `custom exception`, `FormatException`, `ArgumentException`, `InvalidOperationException`, `TryParse`

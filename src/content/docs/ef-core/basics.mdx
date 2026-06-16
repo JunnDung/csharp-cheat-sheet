@@ -85,6 +85,67 @@ public class OrderItem
 }
 ```
 
+## Cấu hình connection string
+
+```json
+{
+  "ConnectionStrings": {
+    "Default": "Server=.;Database=ShopDb;Trusted_Connection=True;TrustServerCertificate=True"
+  }
+}
+```
+
+```csharp
+builder.Services.AddDbContext<AppDbContext>(options =>
+    options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
+```
+
+## Query hay dùng
+
+```csharp
+Product? product = await db.Products.FindAsync(id);
+
+List<Product> cheapProducts = await db.Products
+    .Where(p => p.Price < 100000)
+    .OrderBy(p => p.Name)
+    .AsNoTracking()
+    .ToListAsync();
+```
+
+## Include relationship
+
+```csharp
+Order? order = await db.Orders
+    .Include(o => o.Items)
+    .FirstOrDefaultAsync(o => o.Id == id);
+```
+
+## Tracking
+
+| Cách | Khi dùng |
+| --- | --- |
+| Tracking mặc định | Cần update/delete entity |
+| `AsNoTracking()` | Chỉ đọc dữ liệu, nhanh hơn |
+| Projection `Select` | Chỉ lấy cột cần thiết |
+
+```csharp
+var productDtos = await db.Products
+    .AsNoTracking()
+    .Select(p => new ProductDto(p.Id, p.Name))
+    .ToListAsync();
+
+public record ProductDto(int Id, string Name);
+```
+
+## Migration workflow
+
+```bash
+dotnet ef migrations add AddProductPrice
+dotnet ef database update
+dotnet ef migrations list
+dotnet ef migrations remove
+```
+
 ## Bảng tra nhanh
 
 | Khái niệm | Ghi nhớ |
@@ -101,7 +162,18 @@ public class OrderItem
 - Quên `SaveChangesAsync()` nên dữ liệu không lưu.
 - Query bị N+1 khi load relationship.
 - Đưa connection string thật lên Git.
+- Dùng `Include` quá nhiều làm query nặng.
+- Trả entity EF Core trực tiếp ra API thay vì DTO.
+- Quên `AsNoTracking()` cho query read-only lớn.
+- Sửa migration cũ đã deploy thay vì tạo migration mới.
+
+## Tham khảo chính thức
+
+- [Overview of Entity Framework Core - Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/)
+- [DbContext configuration - Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/dbcontext-configuration/)
+- [Managing migrations - Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/managing-schemas/migrations/)
+- [Efficient querying - Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/performance/efficient-querying)
 
 ## Từ khóa tìm kiếm
 
-`EF Core`, `Entity Framework Core`, `DbContext`, `DbSet`, `Entity`, `Migration`, `CRUD`, `Relationship`, `Code First`, `connection string`, `dotnet ef`
+`EF Core`, `Entity Framework Core`, `DbContext`, `DbSet`, `Entity`, `Migration`, `CRUD`, `Relationship`, `Code First`, `connection string`, `Include`, `AsNoTracking`, `tracking`, `projection`, `dotnet ef`

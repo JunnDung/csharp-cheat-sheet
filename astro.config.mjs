@@ -91,6 +91,7 @@ export default defineConfig({
           items: [
             { label: 'Câu hỏi phỏng vấn nhanh', slug: 'interview/questions' },
             { label: 'Snippets thường dùng', slug: 'snippets/common' },
+            { label: 'Nguồn tham khảo chính thức', slug: 'references/official-sources' },
           ],
         },
       ],

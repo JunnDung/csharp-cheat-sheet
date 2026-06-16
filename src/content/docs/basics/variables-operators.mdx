@@ -60,12 +60,59 @@ total--;   // 14
 | Dùng với | Giá trị bất biến đơn giản | Giá trị tính khi tạo object |
 | Ví dụ | `const int Max = 10;` | `readonly Guid Id = Guid.NewGuid();` |
 
+## Độ ưu tiên toán tử cần nhớ
+
+| Ưu tiên | Nhóm | Ví dụ |
+| --- | --- | --- |
+| Cao | Gọi member/indexer | `user.Name`, `items[0]` |
+| Cao | Unary | `!done`, `++i`, `(int)x` |
+| Trung | Nhân/chia/chia dư | `a * b`, `a / b`, `a % b` |
+| Trung | Cộng/trừ | `a + b`, `a - b` |
+| Trung | So sánh | `age >= 18` |
+| Thấp | `&&`, `||` | `valid && active` |
+| Thấp | `??`, `?:` | `name ?? "Guest"` |
+| Thấp nhất | Gán | `x += 1` |
+
+```csharp
+int result = 2 + 3 * 4;   // 14
+int fixedResult = (2 + 3) * 4; // 20
+```
+
+## Toán tử null hay dùng
+
+```csharp
+User? user = GetUser();
+
+string email = user?.Email ?? "unknown@example.com";
+user ??= new User();
+```
+
+| Toán tử | Nghĩa |
+| --- | --- |
+| `?.` | Nếu bên trái null thì trả null |
+| `??` | Nếu bên trái null thì lấy bên phải |
+| `??=` | Nếu biến null thì gán giá trị mới |
+| `!` | Null-forgiving, chỉ tắt cảnh báo compiler |
+
+```csharp
+string? value = GetValue();
+Console.WriteLine(value!.Length); // Chỉ dùng khi chắc chắn không null
+```
+
 ## Lỗi thường gặp
 
 - So sánh string bằng `==` mà quên xử lý hoa/thường.
 - Dùng `/` với `int` và bất ngờ bị chia nguyên.
 - Dùng `?.` rồi quên kết quả vẫn có thể là `null`.
+- Lạm dụng `!` để tắt nullable warning thay vì kiểm tra null thật.
+- Quên dùng ngoặc `()` khi biểu thức có nhiều toán tử.
+
+## Tham khảo chính thức
+
+- [C# operators and expressions - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/)
+- [Null-coalescing operators - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-coalescing-operator)
+- [Member access and null-conditional operators - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/member-access-operators)
 
 ## Từ khóa tìm kiếm
 
-`variable`, `biến`, `constant`, `hằng`, `operator`, `toán tử`, `const`, `readonly`, `??`, `?.`, `ternary`, `++`, `--`
+`variable`, `biến`, `constant`, `hằng`, `operator`, `toán tử`, `operator precedence`, `const`, `readonly`, `??`, `??=`, `?.`, `null-forgiving`, `!`, `ternary`, `++`, `--`

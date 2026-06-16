@@ -71,12 +71,62 @@ public record User(string Name, int Age);
 | Kiểm tra tồn tại | `File.Exists` |
 | Xóa file | `File.Delete` |
 
+## `Path` và thư mục
+
+```csharp
+string folder = Path.Combine(Environment.CurrentDirectory, "data");
+Directory.CreateDirectory(folder);
+
+string filePath = Path.Combine(folder, "users.json");
+```
+
+| API | Công dụng |
+| --- | --- |
+| `Path.Combine` | Ghép path đúng separator hệ điều hành |
+| `Path.GetExtension` | Lấy đuôi file |
+| `Path.GetFileName` | Lấy tên file |
+| `Directory.Exists` | Kiểm tra thư mục |
+| `Directory.CreateDirectory` | Tạo thư mục nếu chưa có |
+
+## Stream cho file lớn
+
+```csharp
+using var reader = new StreamReader("large.log");
+
+while (!reader.EndOfStream)
+{
+    string? line = await reader.ReadLineAsync();
+    Console.WriteLine(line);
+}
+```
+
+## JSON options hay dùng
+
+```csharp
+var options = new JsonSerializerOptions
+{
+    PropertyNameCaseInsensitive = true,
+    WriteIndented = true
+};
+
+User? loaded = JsonSerializer.Deserialize<User>(saved, options);
+```
+
 ## Lỗi thường gặp
 
 - Đường dẫn sai vì chạy app từ thư mục khác.
 - Quên xử lý file không tồn tại.
 - Deserialize JSON nhưng property không khớp tên.
+- Đọc file rất lớn bằng `ReadAllText`.
+- Tự nối path bằng `"\\"`; nên dùng `Path.Combine`.
+- Quên `using`/dispose stream.
+
+## Tham khảo chính thức
+
+- [File class - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.io.file)
+- [Path class - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.io.path)
+- [System.Text.Json overview - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/serialization/system-text-json/overview)
 
 ## Từ khóa tìm kiếm
 
-`File I/O`, `đọc file`, `ghi file`, `append file`, `File.Exists`, `ReadAllText`, `WriteAllText`, `System.Text.Json`, `JSON`
+`File I/O`, `đọc file`, `ghi file`, `append file`, `File.Exists`, `ReadAllText`, `WriteAllText`, `StreamReader`, `Path.Combine`, `Directory`, `System.Text.Json`, `JsonSerializerOptions`, `JSON`

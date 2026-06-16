@@ -163,6 +163,65 @@ app.Run();
 public record Todo(int Id, string Title, bool Done);
 ```
 
+## Minimal API với validation nhẹ
+
+```csharp
+app.MapPost("/products", (CreateProductRequest request) =>
+{
+    if (string.IsNullOrWhiteSpace(request.Name))
+    {
+        return Results.BadRequest("Name is required");
+    }
+
+    return Results.Created("/products/1", request);
+});
+
+public record CreateProductRequest(string Name, decimal Price);
+```
+
+## HttpClient async
+
+```csharp
+using var client = new HttpClient();
+
+string json = await client.GetStringAsync("https://example.com/api/products");
+Console.WriteLine(json);
+```
+
+## CancellationToken timeout
+
+```csharp
+using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+string json = await client.GetStringAsync("https://example.com", cts.Token);
+```
+
+## EF Core read-only query
+
+```csharp
+var products = await db.Products
+    .AsNoTracking()
+    .Where(p => p.Price > 100000)
+    .OrderBy(p => p.Name)
+    .Select(p => new ProductDto(p.Id, p.Name))
+    .ToListAsync();
+
+public record ProductDto(int Id, string Name);
+```
+
+## Guard clause
+
+```csharp
+void CreateUser(string email)
+{
+    if (string.IsNullOrWhiteSpace(email))
+    {
+        throw new ArgumentException("Email is required", nameof(email));
+    }
+
+    Console.WriteLine(email);
+}
+```
+
 ## Unity movement 2D
 
 ```csharp
@@ -211,13 +270,24 @@ public class Move3D : MonoBehaviour
 | JSON | `JsonSerializer` |
 | API nhỏ | Minimal API |
 | Unity movement | `Update` + `Time.deltaTime` |
+| HTTP API | `HttpClient` + `await` |
+| Database read-only | `AsNoTracking` + projection |
+| Validate nhanh | Guard clause |
 
 ## Lỗi thường gặp
 
 - Copy snippet nhưng quên thêm `using`.
 - Dùng snippet demo cho production mà chưa thêm validation/logging.
 - Trong Unity, quên nhân `Time.deltaTime`.
+- Dùng snippet EF Core mà thiếu package/namespace `Microsoft.EntityFrameworkCore`.
+- Dùng `HttpClient` trong loop bằng cách tạo quá nhiều instance.
+
+## Tham khảo chính thức
+
+- [C# documentation - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/)
+- [ASP.NET Core Minimal APIs - Microsoft Learn](https://learn.microsoft.com/en-us/aspnet/core/fundamentals/minimal-apis)
+- [EF Core documentation - Microsoft Learn](https://learn.microsoft.com/en-us/ef/core/)
 
 ## Từ khóa tìm kiếm
 
-`snippet`, `code mẫu`, `đọc input`, `parse int`, `duyệt List`, `duyệt Dictionary`, `Sort List`, `filter List`, `GroupBy`, `try catch`, `read write JSON`, `Minimal API`, `Unity movement 2D`, `Unity movement 3D`, `di chuyển nhân vật`
+`snippet`, `code mẫu`, `đọc input`, `parse int`, `duyệt List`, `duyệt Dictionary`, `Sort List`, `filter List`, `GroupBy`, `try catch`, `read write JSON`, `Minimal API`, `HttpClient`, `CancellationToken`, `EF Core`, `AsNoTracking`, `guard clause`, `Unity movement 2D`, `Unity movement 3D`, `di chuyển nhân vật`

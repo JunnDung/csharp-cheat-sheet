@@ -28,6 +28,18 @@ C# là ngôn ngữ lập trình hiện đại, mạnh về ứng dụng web, des
 | Data | Tool xử lý file, JSON, database |
 | Cloud | Worker service, serverless, microservice |
 
+## Bản đồ hệ sinh thái
+
+| Thành phần | Vai trò | Lệnh/namespace hay gặp |
+| --- | --- | --- |
+| C# language | Cú pháp, type system, OOP | `class`, `record`, `async`, `LINQ` |
+| .NET SDK | Build/chạy project | `dotnet build`, `dotnet run` |
+| BCL | Thư viện nền tảng | `System`, `System.IO`, `System.Text.Json` |
+| NuGet | Package manager | `dotnet add package` |
+| ASP.NET Core | Web/API | `WebApplication`, `ControllerBase` |
+| EF Core | ORM/database | `DbContext`, `DbSet` |
+| Unity | Game engine dùng C# | `MonoBehaviour`, `Update` |
+
 ## C# khác .NET như thế nào?
 
 | Khái niệm | Ý nghĩa |
@@ -71,12 +83,52 @@ Top-level statements rút gọn:
 Console.WriteLine("Hello");
 ```
 
+## Lộ trình tra cứu nhanh
+
+| Nếu bạn muốn... | Đọc |
+| --- | --- |
+| Viết chương trình console đầu tiên | Tổng quan, Cú pháp cơ bản |
+| Hiểu lỗi compile do sai kiểu | Kiểu dữ liệu, Biến và toán tử |
+| Xử lý menu/input | Điều kiện, Vòng lặp, String |
+| Viết code có cấu trúc | Hàm / Method, OOP |
+| Làm việc với danh sách dữ liệu | Collection, LINQ |
+| Gọi API/đọc file/database | Async / Await, File I/O, EF Core |
+| Làm Web API | ASP.NET Core, EF Core |
+| Làm game Unity | Unity C# |
+| Ôn phỏng vấn | Câu hỏi phỏng vấn nhanh, Snippets |
+
+## Cấu trúc project C# thường gặp
+
+```txt
+MyApp/
+├── MyApp.csproj
+├── Program.cs
+├── Models/
+├── Services/
+└── appsettings.json
+```
+
+| File/thư mục | Ghi nhớ |
+| --- | --- |
+| `.csproj` | Khai báo target framework, package, build config |
+| `Program.cs` | Entry point / cấu hình app |
+| `Models` | Class dữ liệu/domain |
+| `Services` | Logic nghiệp vụ |
+| `appsettings.json` | Cấu hình app ASP.NET Core |
+
 ## Lỗi thường gặp
 
 - Cài runtime nhưng thiếu SDK nên không có lệnh `dotnet`.
 - Nhầm C# là framework; thực tế C# là ngôn ngữ, .NET là nền tảng.
 - Quên lưu file trước khi chạy lại.
+- Copy code từ version C# mới hơn nhưng project đang target SDK cũ.
+- Nhầm namespace/package cần import.
+
+## Tham khảo chính thức
+
+- [C# documentation - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/)
+- [.NET CLI overview - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/core/tools/)
 
 ## Từ khóa tìm kiếm
 
-`csharp`, `c#`, `dotnet`, `.NET`, `ngôn ngữ C#`, `Program.cs`, `top-level statements`, `chạy chương trình C#`
+`csharp`, `c#`, `dotnet`, `.NET`, `SDK`, `runtime`, `BCL`, `NuGet`, `ngôn ngữ C#`, `Program.cs`, `csproj`, `top-level statements`, `chạy chương trình C#`

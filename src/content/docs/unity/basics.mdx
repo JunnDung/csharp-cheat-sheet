@@ -48,6 +48,64 @@ public class Player : MonoBehaviour
 | `Destroy` | Xóa object |
 | Coroutine | Chạy logic theo thời gian |
 
+## Lifecycle thường gặp
+
+| Method | Khi Unity gọi | Dùng để |
+| --- | --- | --- |
+| `Awake` | Khi component được load | Cache reference, init sớm |
+| `OnEnable` | Khi component active/enabled | Subscribe event |
+| `Start` | Trước frame update đầu tiên | Init cần object khác đã Awake |
+| `Update` | Mỗi frame | Input, logic theo frame |
+| `FixedUpdate` | Theo physics tick | Rigidbody/physics |
+| `LateUpdate` | Sau `Update` | Camera follow |
+| `OnDisable` | Khi component disabled | Unsubscribe event |
+| `OnDestroy` | Trước khi object bị destroy | Cleanup |
+
+```csharp
+private Rigidbody rb = null!;
+
+void Awake()
+{
+    rb = GetComponent<Rigidbody>();
+}
+
+void FixedUpdate()
+{
+    rb.MovePosition(rb.position + Vector3.forward * Time.fixedDeltaTime);
+}
+```
+
+## Input và `Time.deltaTime`
+
+```csharp
+float horizontal = Input.GetAxisRaw("Horizontal");
+Vector3 move = new(horizontal, 0f, 0f);
+
+transform.Translate(move * speed * Time.deltaTime);
+```
+
+| Giá trị | Dùng khi |
+| --- | --- |
+| `Time.deltaTime` | Di chuyển theo frame trong `Update` |
+| `Time.fixedDeltaTime` | Physics trong `FixedUpdate` |
+
+## Trigger và collision
+
+```csharp
+void OnTriggerEnter(Collider other)
+{
+    if (other.CompareTag("Coin"))
+    {
+        Destroy(other.gameObject);
+    }
+}
+
+void OnCollisionEnter(Collision collision)
+{
+    Debug.Log(collision.gameObject.name);
+}
+```
+
 ## Snippets
 
 ### Player movement 2D
@@ -130,12 +188,52 @@ IEnumerator SpawnAfterDelay(GameObject prefab)
 }
 ```
 
+### Spawn prefab
+
+```csharp
+public class Spawner : MonoBehaviour
+{
+    [SerializeField] private GameObject prefab = null!;
+
+    public void Spawn()
+    {
+        Instantiate(prefab, transform.position, Quaternion.identity);
+    }
+}
+```
+
+### Camera follow
+
+```csharp
+public class CameraFollow : MonoBehaviour
+{
+    [SerializeField] private Transform target = null!;
+    [SerializeField] private Vector3 offset = new(0f, 5f, -8f);
+
+    void LateUpdate()
+    {
+        transform.position = target.position + offset;
+    }
+}
+```
+
 ## Lỗi thường gặp
 
 - Di chuyển physics trong `Update` thay vì `FixedUpdate`.
 - Quên nhân `Time.deltaTime` khiến tốc độ phụ thuộc FPS.
 - Gọi `GetComponent` liên tục trong `Update`.
+- Dùng `DestroyImmediate` khi đang Play Mode; thường dùng `Destroy`.
+- So sánh tag bằng `other.tag == "Player"`; nên dùng `CompareTag`.
+- Subscribe event trong `OnEnable` nhưng quên unsubscribe trong `OnDisable`.
+- Quên kéo prefab/reference vào Inspector cho field `[SerializeField]`.
+
+## Tham khảo chính thức
+
+- [MonoBehaviour - Unity Scripting API](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html)
+- [MonoBehaviour.Update - Unity Scripting API](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html)
+- [MonoBehaviour.StartCoroutine - Unity Scripting API](https://docs.unity3d.com/ScriptReference/MonoBehaviour.StartCoroutine.html)
+- [Object.Instantiate - Unity Scripting API](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html)
 
 ## Từ khóa tìm kiếm
 
-`Unity C#`, `MonoBehaviour`, `Start`, `Update`, `FixedUpdate`, `SerializeField`, `GameObject`, `Transform`, `Rigidbody`, `Collider`, `Instantiate`, `Destroy`, `Coroutine`, `unity movement`, `di chuyển nhân vật`
+`Unity C#`, `MonoBehaviour`, `Awake`, `Start`, `Update`, `FixedUpdate`, `LateUpdate`, `OnEnable`, `OnDisable`, `SerializeField`, `GameObject`, `Transform`, `Rigidbody`, `Collider`, `OnTriggerEnter`, `OnCollisionEnter`, `Instantiate`, `Destroy`, `Coroutine`, `Camera follow`, `unity movement`, `di chuyển nhân vật`

@@ -54,11 +54,57 @@ async Task<int> CountLinesAsync()
 | Truy vấn database | Có |
 | Tính toán CPU nặng | Không mặc định; cân nhắc background worker |
 
+## Chạy song song nhiều task
+
+```csharp
+Task<string> userTask = client.GetStringAsync("/users/1");
+Task<string> orderTask = client.GetStringAsync("/orders/1");
+
+await Task.WhenAll(userTask, orderTask);
+
+string userJson = await userTask;
+string orderJson = await orderTask;
+```
+
+## CancellationToken
+
+```csharp
+async Task<string> LoadAsync(HttpClient client, CancellationToken cancellationToken)
+{
+    return await client.GetStringAsync("https://example.com", cancellationToken);
+}
+```
+
+## Timeout nhanh
+
+```csharp
+using var cts = new CancellationTokenSource(TimeSpan.FromSeconds(5));
+string data = await LoadAsync(client, cts.Token);
+```
+
+## `ValueTask`
+
+| Kiểu | Khi dùng |
+| --- | --- |
+| `Task` | Mặc định cho async method |
+| `Task<T>` | Async có kết quả |
+| `ValueTask<T>` | API hiệu năng cao, thường hoàn thành đồng bộ; không dùng nếu chưa cần |
+
+## Async trong ASP.NET Core
+
+```csharp
+app.MapGet("/products", async (AppDbContext db) =>
+    await db.Products.ToListAsync());
+```
+
 ## Lỗi thường gặp
 
 - Quên `await`, biến nhận về là `Task` thay vì kết quả.
 - Dùng `.Result` hoặc `.Wait()` dễ gây deadlock/block thread.
 - Lạm dụng `async void`; chỉ nên dùng cho event handler.
+- Bắt exception quanh task nhưng quên `await`, nên exception thoát ra chỗ khác.
+- Tạo nhiều task nhưng await từng task tuần tự trong khi có thể `Task.WhenAll`.
+- Không truyền `CancellationToken` cho API I/O dài.
 
 ```csharp
 // Nên
@@ -68,6 +114,12 @@ string text = await File.ReadAllTextAsync("a.txt");
 string text2 = File.ReadAllTextAsync("a.txt").Result;
 ```
 
+## Tham khảo chính thức
+
+- [Asynchronous programming scenarios - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/async-scenarios)
+- [Task asynchronous programming model - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/asynchronous-programming/task-asynchronous-programming-model)
+- [Cancellation in managed threads - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/standard/threading/cancellation-in-managed-threads)
+
 ## Từ khóa tìm kiếm
 
-`async`, `await`, `Task`, `Task<T>`, `bất đồng bộ`, `asynchronous`, `async void`, `.Result`, `Wait`, `I/O`
+`async`, `await`, `Task`, `Task<T>`, `ValueTask`, `Task.WhenAll`, `CancellationToken`, `timeout`, `bất đồng bộ`, `asynchronous`, `async void`, `.Result`, `Wait`, `deadlock`, `I/O`

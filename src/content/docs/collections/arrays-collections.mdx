@@ -60,12 +60,66 @@ Console.WriteLine(uniqueIds.Contains(2));
 | `Clear` | `list.Clear()` |
 | `Sort` | `list.Sort()` |
 
+## Chọn collection
+
+| Nhu cầu | Collection phù hợp |
+| --- | --- |
+| Danh sách theo thứ tự, thêm/xóa thường xuyên | `List<T>` |
+| Tra cứu theo key | `Dictionary<TKey, TValue>` |
+| Không cho trùng | `HashSet<T>` |
+| Hàng đợi xử lý job | `Queue<T>` |
+| Undo/history | `Stack<T>` |
+| Dữ liệu cố định, hiệu năng index tốt | Array |
+
+## Dictionary an toàn
+
+```csharp
+if (scores.TryGetValue("An", out int score))
+{
+    Console.WriteLine(score);
+}
+```
+
+```csharp
+scores["Chi"] = 10; // thêm mới hoặc ghi đè
+bool exists = scores.ContainsKey("Chi");
+```
+
+## HashSet và phép tập hợp
+
+```csharp
+var a = new HashSet<int> { 1, 2, 3 };
+var b = new HashSet<int> { 3, 4 };
+
+a.UnionWith(b); // {1, 2, 3, 4}
+```
+
+## Collection initializer
+
+```csharp
+var users = new List<User>
+{
+    new("An", 20),
+    new("Binh", 21)
+};
+
+public record User(string Name, int Age);
+```
+
 ## Lỗi thường gặp
 
 - Truy cập index ngoài phạm vi array/list.
 - Dùng `Dictionary[key]` khi key chưa tồn tại; nên kiểm tra `ContainsKey`.
 - Nhầm `Queue` với `Stack`.
+- Xóa phần tử khi đang `foreach`.
+- Dùng `List.Contains` cho lookup lớn; cân nhắc `HashSet`.
+
+## Tham khảo chính thức
+
+- [System.Collections.Generic - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic)
+- [List&lt;T&gt; - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1)
+- [Dictionary&lt;TKey,TValue&gt; - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.dictionary-2)
 
 ## Từ khóa tìm kiếm
 
-`array`, `mảng`, `collection`, `List`, `Dictionary`, `HashSet`, `Queue`, `Stack`, `Add`, `Remove`, `Contains`, `Count`, `Sort`
+`array`, `mảng`, `collection`, `List`, `Dictionary`, `TryGetValue`, `ContainsKey`, `HashSet`, `Queue`, `Stack`, `Add`, `Remove`, `Contains`, `Count`, `Clear`, `Sort`, `collection initializer`

@@ -50,12 +50,61 @@ Console.WriteLine(diff.TotalDays); // 14
 | `HH:mm:ss` | `09:30:00` |
 | `dd/MM/yyyy HH:mm` | `16/06/2026 09:30` |
 
+## Parse ngày an toàn
+
+```csharp
+using System.Globalization;
+
+string input = "16/06/2026";
+
+if (DateTime.TryParseExact(
+    input,
+    "dd/MM/yyyy",
+    CultureInfo.InvariantCulture,
+    DateTimeStyles.None,
+    out DateTime date))
+{
+    Console.WriteLine(date);
+}
+```
+
+## `DateTime` vs `DateOnly` vs `TimeOnly`
+
+| Kiểu | Khi dùng |
+| --- | --- |
+| `DateTime` | Cần cả ngày và giờ |
+| `DateOnly` | Chỉ ngày: sinh nhật, ngày hẹn |
+| `TimeOnly` | Chỉ giờ: giờ mở cửa |
+| `DateTimeOffset` | Cần offset múi giờ rõ ràng |
+
+```csharp
+DateOnly birthday = new DateOnly(2000, 5, 20);
+TimeOnly openAt = new TimeOnly(8, 30);
+DateTimeOffset createdAt = DateTimeOffset.UtcNow;
+```
+
+## Time zone nhanh
+
+```csharp
+DateTime utc = DateTime.UtcNow;
+TimeZoneInfo zone = TimeZoneInfo.FindSystemTimeZoneById("SE Asia Standard Time");
+DateTime vietnamTime = TimeZoneInfo.ConvertTimeFromUtc(utc, zone);
+```
+
 ## Lỗi thường gặp
 
 - Nhầm `DateTime.Now` với `DateTime.UtcNow`.
 - Parse ngày theo format máy khác nhau.
 - So sánh ngày giờ nhưng chỉ muốn so sánh ngày; dùng `.Date`.
+- Lưu thời điểm toàn cầu bằng local time; nên cân nhắc UTC hoặc `DateTimeOffset`.
+- Format `mm` nhầm với `MM`: `MM` là tháng, `mm` là phút.
+
+## Tham khảo chính thức
+
+- [DateTime struct - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.datetime)
+- [DateOnly struct - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.dateonly)
+- [DateTimeOffset struct - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.datetimeoffset)
 
 ## Từ khóa tìm kiếm
 
-`DateTime`, `ngày giờ`, `DateTime.Now`, `DateTime.Today`, `format date`, `AddDays`, `TimeSpan`, `so sánh ngày`
+`DateTime`, `ngày giờ`, `DateTime.Now`, `DateTime.UtcNow`, `DateTime.Today`, `DateOnly`, `TimeOnly`, `DateTimeOffset`, `format date`, `TryParseExact`, `AddDays`, `TimeSpan`, `time zone`, `so sánh ngày`

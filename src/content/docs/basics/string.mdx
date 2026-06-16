@@ -1,61 +1,168 @@
 ---
 title: "String"
-description: "Các thao tác string C# thường dùng: nối chuỗi, interpolation, Contains, Split, Trim và Replace."
-tags: ["csharp", "string", "text", "interpolation"]
+description: "Tra nhanh string C#: immutable, interpolation, so sánh, tìm kiếm, cắt chuỗi, Split, Join, format, StringBuilder và lỗi thường gặp."
+tags: ["csharp", "string", "text", "interpolation", "stringcomparison"]
 ---
 
 ## Ghi nhớ nhanh
 
-`string` là chuỗi ký tự và là reference type bất biến (immutable).
-Mỗi thao tác như `Replace`, `Trim`, `ToUpper` trả về chuỗi mới.
+`string` là chuỗi ký tự UTF-16 và là reference type bất biến (immutable).
+Mỗi thao tác như `Trim`, `Replace`, `ToUpper` trả về chuỗi mới.
+Khi so sánh/tìm kiếm chuỗi, nên chọn rõ `StringComparison`.
 
 ## Cú pháp
 
 ```csharp
 string name = "Dung";
+string empty = string.Empty;
+string? maybeNull = null;
+
 string message = "Hello " + name;
 string better = $"Hello {name}";
 ```
 
-## Ví dụ
+## Tạo string
 
-| Method | Ví dụ ngắn |
-| --- | --- |
-| `Length` | `"CSharp".Length` |
-| `Contains` | `text.Contains("C#")` |
-| `StartsWith` | `name.StartsWith("A")` |
-| `EndsWith` | `file.EndsWith(".txt")` |
-| `Substring` | `text.Substring(0, 3)` |
-| `Replace` | `text.Replace("old", "new")` |
-| `Split` | `csv.Split(',')` |
-| `Trim` | `input.Trim()` |
-| `ToUpper` | `name.ToUpper()` |
-| `ToLower` | `name.ToLower()` |
+| Cách | Khi dùng | Ví dụ |
+| --- | --- | --- |
+| Literal | Chuỗi cố định | `"Hello"` |
+| Interpolation | Chèn biến dễ đọc | `$"Hi {name}"` |
+| Verbatim string | Path, text nhiều dấu `\` | `@"C:\Temp\a.txt"` |
+| Raw string literal | JSON/SQL nhiều dấu quote | `"""{"name":"An"}"""` |
+| `string.Join` | Ghép collection | `string.Join(", ", names)` |
+| `StringBuilder` | Ghép rất nhiều lần trong loop | `builder.Append(line)` |
+
+```csharp
+string path = @"C:\Users\An\file.txt";
+
+string json = """
+{
+  "name": "An",
+  "age": 20
+}
+""";
+```
+
+## Method hay dùng
+
+| Method | Công dụng | Ví dụ |
+| --- | --- | --- |
+| `Length` | Độ dài chuỗi | `"CSharp".Length` |
+| `Contains` | Có chứa text không | `text.Contains("C#", StringComparison.OrdinalIgnoreCase)` |
+| `StartsWith` | Bắt đầu bằng | `file.StartsWith("log_")` |
+| `EndsWith` | Kết thúc bằng | `file.EndsWith(".txt")` |
+| `IndexOf` | Vị trí đầu tiên | `text.IndexOf("@")` |
+| `Substring` | Cắt theo index/length | `text.Substring(0, 3)` |
+| Range `[..]` | Cắt chuỗi hiện đại | `text[..3]` |
+| `Replace` | Thay thế | `text.Replace("old", "new")` |
+| `Split` | Tách chuỗi | `csv.Split(',')` |
+| `Join` | Ghép mảng/list | `string.Join(", ", items)` |
+| `Trim` | Xóa khoảng trắng hai đầu | `input.Trim()` |
+| `ToUpper` | Viết hoa | `name.ToUpperInvariant()` |
+| `ToLower` | Viết thường | `name.ToLowerInvariant()` |
+| `IsNullOrEmpty` | Null hoặc rỗng | `string.IsNullOrEmpty(input)` |
+| `IsNullOrWhiteSpace` | Null/rỗng/toàn khoảng trắng | `string.IsNullOrWhiteSpace(input)` |
+
+## Ví dụ nhanh
 
 ```csharp
 string title = "  C# Cheat Sheet  ";
 
-Console.WriteLine(title.Trim());
-Console.WriteLine(title.Contains("C#"));
-Console.WriteLine(title.Replace("Cheat", "Quick"));
+string trimmed = title.Trim();
+bool hasCSharp = title.Contains("c#", StringComparison.OrdinalIgnoreCase);
+string changed = title.Replace("Cheat", "Quick");
+```
+
+```csharp
+string email = "admin@example.com";
+int atIndex = email.IndexOf('@');
+
+string user = email[..atIndex];
+string domain = email[(atIndex + 1)..];
 ```
 
 ```csharp
 string csv = "red,green,blue";
-string[] colors = csv.Split(',');
+string[] colors = csv.Split(',', StringSplitOptions.TrimEntries);
+string display = string.Join(" | ", colors);
+```
 
-foreach (string color in colors)
+## So sánh string
+
+| Cách | Khi dùng |
+| --- | --- |
+| `==` | So sánh đơn giản, có phân biệt hoa/thường |
+| `Equals(..., StringComparison.OrdinalIgnoreCase)` | So sánh không phân biệt hoa/thường |
+| `StringComparison.Ordinal` | Key, code, token, id |
+| `StringComparison.CurrentCulture` | Text hiển thị cho người dùng |
+| `StringComparison.InvariantCulture` | Format ổn định, không phụ thuộc culture máy |
+
+```csharp
+string role = "Admin";
+
+bool isAdmin = role.Equals("admin", StringComparison.OrdinalIgnoreCase);
+```
+
+## Format số và ngày trong string
+
+```csharp
+decimal price = 150000;
+DateTime now = DateTime.Now;
+
+Console.WriteLine($"{price:N0} VND");
+Console.WriteLine($"{now:dd/MM/yyyy HH:mm}");
+```
+
+## `StringBuilder`
+
+Dùng khi nối chuỗi nhiều lần trong loop, đặc biệt với log/report dài.
+
+```csharp
+using System.Text;
+
+var builder = new StringBuilder();
+
+foreach (string name in names)
 {
-    Console.WriteLine(color);
+    builder.AppendLine($"- {name}");
+}
+
+string result = builder.ToString();
+```
+
+## Null, empty, whitespace
+
+```csharp
+string? input = Console.ReadLine();
+
+if (string.IsNullOrWhiteSpace(input))
+{
+    Console.WriteLine("Chưa nhập dữ liệu");
 }
 ```
 
+| Giá trị | `IsNullOrEmpty` | `IsNullOrWhiteSpace` |
+| --- | --- | --- |
+| `null` | `true` | `true` |
+| `""` | `true` | `true` |
+| `"   "` | `false` | `true` |
+| `"abc"` | `false` | `false` |
+
 ## Lỗi thường gặp
 
-- Quên string là immutable: `text.Trim();` không tự đổi `text`.
-- Dùng `Substring` với index vượt độ dài chuỗi.
-- So sánh không xét culture/case khi xử lý dữ liệu người dùng.
+- Quên immutable: `text.Trim();` không tự đổi `text`; cần `text = text.Trim();`.
+- Dùng `Substring`/range khi index có thể vượt độ dài chuỗi.
+- Dùng `ToLower()` để so sánh thay vì `Equals(..., StringComparison...)`.
+- Dùng `+` trong loop lớn; nên dùng `StringBuilder`.
+- Nhầm `null`, `""` và `"   "`.
+- Format ngày/số phụ thuộc culture mà không chủ động chọn format.
+
+## Tham khảo chính thức
+
+- [String class - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.string)
+- [String interpolation - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/tokens/interpolated)
+- [StringBuilder class - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/api/system.text.stringbuilder)
 
 ## Từ khóa tìm kiếm
 
-`string`, `chuỗi`, `interpolation`, `nối chuỗi`, `Contains`, `StartsWith`, `EndsWith`, `Substring`, `Replace`, `Split`, `Trim`, `ToUpper`, `ToLower`
+`string`, `chuỗi`, `text`, `immutable`, `interpolation`, `raw string literal`, `verbatim string`, `StringComparison`, `OrdinalIgnoreCase`, `Contains`, `StartsWith`, `EndsWith`, `IndexOf`, `Substring`, `range`, `Replace`, `Split`, `Join`, `Trim`, `ToUpper`, `ToLower`, `StringBuilder`, `IsNullOrEmpty`, `IsNullOrWhiteSpace`

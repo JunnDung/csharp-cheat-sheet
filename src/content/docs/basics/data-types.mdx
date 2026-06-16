@@ -56,13 +56,70 @@ int b = a;
 b = 20; // a vẫn là 10
 ```
 
+## Chọn kiểu số
+
+| Nhu cầu | Nên dùng | Ghi chú |
+| --- | --- | --- |
+| Đếm nhỏ, id nội bộ | `int` | Mặc định tốt cho số nguyên |
+| Số rất lớn | `long` | Thêm hậu tố `L` nếu cần |
+| Tính toán khoa học | `double` | Nhanh, phổ biến, có sai số dấu phẩy động |
+| Tiền tệ | `decimal` | Chính xác hơn cho số thập phân tài chính |
+| Dữ liệu nhị phân | `byte` | 0-255 |
+
+```csharp
+decimal price = 19.99m;
+double ratio = 1.0 / 3.0;
+long totalViews = 12_000_000_000L;
+```
+
+## Chuyển kiểu
+
+| Cách | Khi dùng | Ví dụ |
+| --- | --- | --- |
+| Implicit conversion | Không mất dữ liệu | `long x = 10;` |
+| Cast | Có thể mất dữ liệu | `int x = (int)10.5;` |
+| `Parse` | Input chắc chắn hợp lệ | `int.Parse("123")` |
+| `TryParse` | Input người dùng | `int.TryParse(input, out int n)` |
+| `Convert` | Cần xử lý nhiều kiểu object | `Convert.ToInt32(value)` |
+
+```csharp
+string input = "42";
+
+if (int.TryParse(input, out int number))
+{
+    Console.WriteLine(number);
+}
+```
+
+## `var`, `object`, `dynamic`
+
+| Từ khóa | Kiểu được quyết định lúc | Khi dùng |
+| --- | --- | --- |
+| `var` | Compile time | Kiểu bên phải rõ ràng |
+| `object` | Compile time là `object`, runtime là kiểu thật | API tổng quát, boxing |
+| `dynamic` | Runtime | Interop/dữ liệu động, dùng cẩn thận |
+
+```csharp
+var name = "An";       // compiler biết là string
+object value = "An";   // cần cast nếu gọi method riêng của string
+dynamic data = "An";   // lỗi chỉ lộ khi chạy nếu gọi sai member
+```
+
 ## Lỗi thường gặp
 
 - Dùng `double` cho tiền; nên dùng `decimal`.
 - Quên hậu tố `m` khi gán `decimal`.
 - Lạm dụng `object` làm mất type safety.
 - Dùng nullable nhưng không kiểm tra `null`.
+- Nhầm `var` với `dynamic`; `var` vẫn type-safe.
+- Dùng `Parse` với input người dùng; nên ưu tiên `TryParse`.
+
+## Tham khảo chính thức
+
+- [The C# type system - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/)
+- [Built-in types - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/built-in-types)
+- [Nullable reference types - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references)
 
 ## Từ khóa tìm kiếm
 
-`data type`, `kiểu dữ liệu`, `int`, `long`, `decimal`, `bool`, `char`, `string`, `object`, `var`, `nullable`, `value type`, `reference type`
+`data type`, `kiểu dữ liệu`, `int`, `long`, `float`, `double`, `decimal`, `bool`, `char`, `string`, `object`, `dynamic`, `var`, `nullable`, `TryParse`, `Parse`, `cast`, `value type`, `reference type`

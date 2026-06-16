@@ -72,12 +72,49 @@ if (value is string text)
 }
 ```
 
+## Pattern matching thường gặp
+
+| Pattern | Dùng khi | Ví dụ |
+| --- | --- | --- |
+| Type pattern | Kiểm tra kiểu | `value is string s` |
+| Constant pattern | So với hằng | `status is 404` |
+| Relational pattern | So sánh | `score is >= 8` |
+| Logical pattern | Kết hợp điều kiện | `age is >= 18 and < 60` |
+| Property pattern | Kiểm tra property | `user is { IsActive: true }` |
+| Null pattern | Kiểm tra null | `value is null` |
+
+```csharp
+string label = user switch
+{
+    { IsActive: true, Role: "Admin" } => "Admin active",
+    { IsActive: true } => "User active",
+    null => "Missing",
+    _ => "Inactive"
+};
+```
+
+## Chọn `if` hay `switch`
+
+| Tình huống | Nên dùng |
+| --- | --- |
+| 1-2 điều kiện đơn giản | `if` |
+| Nhiều nhánh theo cùng một biến | `switch` |
+| Cần trả về giá trị gọn | `switch expression` |
+| Điều kiện phức tạp, cần log/debug | `if` rõ ràng hơn |
+
 ## Lỗi thường gặp
 
 - Quên `break` trong `switch` kiểu statement.
 - Viết điều kiện quá dài; nên tách biến boolean có tên rõ.
 - Dùng `_` trong switch expression trước các case cụ thể.
+- Quên xử lý `null` khi dùng property pattern.
+- Lồng quá nhiều `if`; cân nhắc guard clause.
+
+## Tham khảo chính thức
+
+- [Selection statements - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/selection-statements)
+- [Patterns - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/patterns)
 
 ## Từ khóa tìm kiếm
 
-`if`, `else`, `else if`, `condition`, `điều kiện`, `switch`, `switch expression`, `pattern matching`, `is`
+`if`, `else`, `else if`, `condition`, `điều kiện`, `switch`, `switch expression`, `pattern matching`, `is`, `property pattern`, `relational pattern`, `guard clause`

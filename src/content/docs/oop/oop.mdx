@@ -73,12 +73,80 @@ class Dog : Animal
 }
 ```
 
+## Property nâng cao
+
+```csharp
+class Product
+{
+    public string Name { get; init; } = "";
+    public decimal Price { get; private set; }
+
+    public void ChangePrice(decimal price)
+    {
+        if (price < 0) throw new ArgumentOutOfRangeException(nameof(price));
+        Price = price;
+    }
+}
+```
+
+| Cú pháp | Ý nghĩa |
+| --- | --- |
+| `get; set;` | Đọc/ghi bình thường |
+| `get; private set;` | Bên ngoài chỉ đọc, class tự sửa |
+| `get; init;` | Gán khi khởi tạo object |
+| `required` | Bắt buộc gán khi tạo object |
+
+```csharp
+class User
+{
+    public required string Email { get; init; }
+}
+
+var user = new User { Email = "a@example.com" };
+```
+
+## Composition vs inheritance
+
+| Cách | Khi dùng |
+| --- | --- |
+| Inheritance | Quan hệ "is-a": `Dog` là `Animal` |
+| Composition | Quan hệ "has-a": `Order` có `PaymentService` |
+
+```csharp
+class OrderService
+{
+    private readonly EmailSender emailSender;
+
+    public OrderService(EmailSender emailSender)
+    {
+        this.emailSender = emailSender;
+    }
+}
+```
+
+## Record cho data object
+
+```csharp
+public record UserDto(string Name, string Email);
+
+var a = new UserDto("An", "a@example.com");
+var b = a with { Email = "new@example.com" };
+```
+
 ## Lỗi thường gặp
 
 - Để field `public` thay vì dùng property.
 - Kế thừa quá sâu làm code khó sửa.
 - Quên `virtual` ở method lớp cha nên không `override` được.
+- Lạm dụng inheritance khi composition đơn giản hơn.
+- Đưa logic validation ra ngoài class, làm object dễ rơi vào trạng thái sai.
+
+## Tham khảo chính thức
+
+- [Classes, structs, and records - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/)
+- [Properties - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties)
+- [Inheritance - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/object-oriented/inheritance)
 
 ## Từ khóa tìm kiếm
 
-`oop`, `lập trình hướng đối tượng`, `class`, `lớp`, `object`, `đối tượng`, `field`, `property`, `constructor`, `public`, `private`, `protected`, `internal`, `inheritance`, `polymorphism`, `encapsulation`, `abstraction`, `virtual`, `override`, `static`, `sealed`
+`oop`, `lập trình hướng đối tượng`, `class`, `lớp`, `object`, `đối tượng`, `field`, `property`, `init`, `required`, `constructor`, `record`, `composition`, `public`, `private`, `protected`, `internal`, `inheritance`, `polymorphism`, `encapsulation`, `abstraction`, `virtual`, `override`, `static`, `sealed`

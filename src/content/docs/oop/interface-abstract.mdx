@@ -65,12 +65,72 @@ class Cat : Animal
 - Dùng interface cho `ILogger`, `IRepository`, `IPaymentProvider`.
 - Dùng abstract class cho `Animal`, `BaseEntity`, `ControllerBase`.
 
+## Interface nhiều hành vi nhỏ
+
+Tách interface theo khả năng giúp class chỉ implement phần cần thiết.
+
+```csharp
+interface IReadRepository<T>
+{
+    Task<T?> FindAsync(int id);
+}
+
+interface IWriteRepository<T>
+{
+    Task AddAsync(T entity);
+}
+```
+
+## Default interface member
+
+C# hỗ trợ implementation mặc định trong interface, nhưng nên dùng tiết chế.
+
+```csharp
+interface IClock
+{
+    DateTime Now() => DateTime.Now;
+}
+```
+
+## Abstract class có template method
+
+```csharp
+abstract class ReportExporter
+{
+    public void Export()
+    {
+        LoadData();
+        WriteFile();
+    }
+
+    protected abstract void LoadData();
+    protected abstract void WriteFile();
+}
+```
+
+## Quy tắc chọn nhanh
+
+| Câu hỏi | Chọn |
+| --- | --- |
+| Các class không cùng họ nhưng cùng khả năng? | Interface |
+| Cần nhiều implementation thay thế để test/DI? | Interface |
+| Cần field, constructor, protected helper? | Abstract class |
+| Cần code chung cho một family rõ ràng? | Abstract class |
+| Muốn implement nhiều hợp đồng cùng lúc? | Interface |
+
 ## Lỗi thường gặp
 
 - Cho quá nhiều method vào một interface.
 - Dùng abstract class chỉ để ép method, trong khi interface gọn hơn.
 - Nhầm `abstract` với `virtual`: abstract bắt buộc override, virtual có implementation mặc định.
+- Đưa state phức tạp vào base class làm lớp con bị ràng buộc khó sửa.
+- Đặt tên interface quá chung như `IManager`, `IHelper`.
+
+## Tham khảo chính thức
+
+- [Interfaces - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/interfaces)
+- [Abstract and sealed classes - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/abstract-and-sealed-classes-and-class-members)
 
 ## Từ khóa tìm kiếm
 
-`interface`, `giao diện`, `abstract class`, `lớp trừu tượng`, `implements`, `override`, `contract`, `base class`, `oop`
+`interface`, `giao diện`, `abstract class`, `lớp trừu tượng`, `default interface member`, `template method`, `implements`, `override`, `contract`, `base class`, `oop`, `dependency injection`

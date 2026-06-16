@@ -65,12 +65,71 @@ for (int i = 1; i <= 5; i++)
 }
 ```
 
+## Duyệt có index
+
+```csharp
+var names = new List<string> { "An", "Binh", "Chi" };
+
+for (int i = 0; i < names.Count; i++)
+{
+    Console.WriteLine($"{i}: {names[i]}");
+}
+```
+
+## Duyệt ngược khi cần xóa
+
+```csharp
+for (int i = names.Count - 1; i >= 0; i--)
+{
+    if (names[i].StartsWith("A"))
+    {
+        names.RemoveAt(i);
+    }
+}
+```
+
+## `foreach` với `Dictionary`
+
+```csharp
+var scores = new Dictionary<string, int>
+{
+    ["An"] = 9,
+    ["Binh"] = 8
+};
+
+foreach ((string name, int score) in scores)
+{
+    Console.WriteLine($"{name}: {score}");
+}
+```
+
+## `yield return`
+
+Dùng khi muốn tạo sequence lười (lazy sequence), không cần build list ngay.
+
+```csharp
+IEnumerable<int> EvenNumbers(int max)
+{
+    for (int i = 0; i <= max; i += 2)
+    {
+        yield return i;
+    }
+}
+```
+
 ## Lỗi thường gặp
 
 - Quên tăng biến đếm trong `while`, gây vòng lặp vô hạn.
 - Xóa phần tử khỏi collection khi đang `foreach`.
 - Dùng `break` khi thật ra cần `continue`.
+- Duyệt `List` bằng `for` nhưng dùng `i <= list.Count`.
+- Gọi LINQ nhiều lần trong loop làm tốn chi phí không cần thiết.
+
+## Tham khảo chính thức
+
+- [Iteration statements - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/iteration-statements)
+- [yield statement - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/statements/yield)
 
 ## Từ khóa tìm kiếm
 
-`loop`, `vòng lặp`, `for`, `while`, `do while`, `foreach`, `break`, `continue`, `duyệt danh sách`
+`loop`, `vòng lặp`, `for`, `while`, `do while`, `foreach`, `break`, `continue`, `yield return`, `duyệt danh sách`, `duyệt Dictionary`, `xóa phần tử khi duyệt`

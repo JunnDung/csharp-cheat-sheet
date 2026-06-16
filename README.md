@@ -10,6 +10,7 @@ Website tài liệu tra cứu nhanh C# bằng tiếng Việt, xây bằng Astro 
 - Syntax highlight và nút copy code cho C#.
 - Nội dung Markdown/MDX, dễ thêm trang mới.
 - Responsive cho mobile.
+- Có trang nguồn tham khảo chính thức để đối chiếu Microsoft Learn và Unity Docs.
 
 ## Tech stack
 
@@ -66,7 +67,8 @@ src/content/docs/
 ├── ef-core/
 ├── unity/
 ├── interview/
-└── snippets/
+├── snippets/
+└── references/
 ```
 
 ## Thêm trang cheat sheet mới
@@ -75,3 +77,4 @@ src/content/docs/
 2. Thêm frontmatter `title`, `description`, `tags`.
 3. Viết theo format: ghi nhớ nhanh, cú pháp, ví dụ, lỗi thường gặp, từ khóa tìm kiếm.
 4. Thêm trang vào `sidebar` trong `astro.config.mjs`.
+5. Nếu nội dung lấy từ tài liệu nền tảng, thêm link vào phần tham khảo hoặc trang `references/official-sources`.

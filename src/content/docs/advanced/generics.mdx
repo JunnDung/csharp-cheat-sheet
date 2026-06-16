@@ -68,12 +68,56 @@ T Create<T>() where T : new()
 | `where T : struct` | T phải là value type |
 | `where T : new()` | T phải có constructor không tham số |
 
+## Nhiều type parameter
+
+```csharp
+class Pair<TKey, TValue>
+{
+    public TKey Key { get; }
+    public TValue Value { get; }
+
+    public Pair(TKey key, TValue value)
+    {
+        Key = key;
+        Value = value;
+    }
+}
+```
+
+## Constraint thường gặp
+
+| Constraint | Nghĩa |
+| --- | --- |
+| `where T : class` | Reference type |
+| `where T : class?` | Reference type, có thể nullable |
+| `where T : struct` | Value type không nullable |
+| `where T : notnull` | Không cho nullable |
+| `where T : new()` | Có constructor public không tham số |
+| `where T : SomeBase` | Kế thừa/implement type cụ thể |
+
+## Generic interface
+
+```csharp
+interface IRepository<T>
+{
+    Task<T?> FindAsync(int id);
+    Task AddAsync(T entity);
+}
+```
+
 ## Lỗi thường gặp
 
 - Dùng `object` thay cho generic rồi phải ép kiểu thủ công.
 - Đặt constraint quá chặt, làm class khó tái sử dụng.
 - Quên `new()` constraint nhưng lại gọi `new T()`.
+- Đặt tên type parameter khó hiểu; thường dùng `T`, `TKey`, `TValue`, `TEntity`.
+- Dùng generic khi chỉ có một kiểu cụ thể, làm API phức tạp không cần thiết.
+
+## Tham khảo chính thức
+
+- [Generics - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/types/generics)
+- [Constraints on type parameters - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/generics/constraints-on-type-parameters)
 
 ## Từ khóa tìm kiếm
 
-`generics`, `generic`, `kiểu tổng quát`, `T`, `Box<T>`, `Repository<T>`, `where`, `constraint`, `List<T>`
+`generics`, `generic`, `kiểu tổng quát`, `T`, `TKey`, `TValue`, `Box<T>`, `Repository<T>`, `IRepository<T>`, `where`, `constraint`, `notnull`, `new()`, `List<T>`
