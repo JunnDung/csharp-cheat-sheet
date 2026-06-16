@@ -1,47 +1,78 @@
 # C# Cheat Sheet
 
-Website tài liệu tra cứu nhanh C# bằng tiếng Việt, xây bằng Astro + Starlight. Nội dung tập trung vào cú pháp, khái niệm, lỗi thường gặp và ví dụ code ngắn.
+C# Cheat Sheet là website tài liệu tiếng Việt giúp tra cứu nhanh cú pháp, khái niệm và ví dụ thực hành C#. Dự án được xây dựng bằng Astro + Starlight, phù hợp cho người mới học C#, sinh viên ôn tập, hoặc lập trình viên cần một nơi xem lại kiến thức cốt lõi thật nhanh.
 
-## Tính năng chính
+## Demo
 
-- Search toàn trang bằng Pagefind/Starlight.
-- Sidebar theo chủ đề, table of contents từng trang.
-- Dark mode / light mode.
-- Syntax highlight và nút copy code cho C#.
-- Nội dung Markdown/MDX, dễ thêm trang mới.
-- Responsive cho mobile.
-- Có trang nguồn tham khảo chính thức để đối chiếu Microsoft Learn và Unity Docs.
+Website đã được deploy tại:
 
-## Tech stack
+```txt
+https://junndung.github.io/csharp-cheat-sheet/
+```
+
+## Nội Dung Chính
+
+Tài liệu được chia theo từng nhóm kiến thức để dễ học và dễ tra cứu:
+
+- Cơ bản: cú pháp, kiểu dữ liệu, biến, toán tử, string, DateTime.
+- Điều khiển luồng: điều kiện, vòng lặp.
+- Hàm và dữ liệu: method, mảng, collection.
+- Lập trình hướng đối tượng: class, object, kế thừa, đa hình, interface, abstract class.
+- Chủ đề nâng cao: exception handling, LINQ, generics, delegate, event, lambda, async/await.
+- .NET ecosystem: File I/O, .NET CLI, ASP.NET Core, Entity Framework Core.
+- Unity C# cơ bản.
+- Câu hỏi phỏng vấn nhanh và snippets thường dùng.
+- Nguồn tham khảo chính thức từ Microsoft Learn và Unity Docs.
+
+## Tính Năng
+
+- Tìm kiếm toàn trang bằng Pagefind.
+- Sidebar theo chủ đề và mục lục tự động trong từng trang.
+- Giao diện sáng/tối.
+- Syntax highlighting cho C#.
+- Nút copy code trong các ví dụ.
+- Nội dung viết bằng MDX, dễ mở rộng.
+- Responsive tốt trên desktop và mobile.
+- Deploy tự động lên GitHub Pages bằng GitHub Actions.
+
+## Công Nghệ Sử Dụng
 
 - Astro
 - Starlight
 - MDX
 - TypeScript
-- Shiki syntax highlighting
-- Pagefind search
+- Shiki
+- Pagefind
+- GitHub Pages
+- GitHub Actions
 
-## Cài đặt
+## Chạy Dự Án Ở Local
+
+Cài dependencies:
 
 ```bash
 npm install
 ```
 
-## Chạy local
+Chạy bản local đầy đủ, có search:
 
 ```bash
 npm run dev
 ```
 
-Lệnh này build site, tạo chỉ mục Pagefind và chạy bản preview ở `http://127.0.0.1:4321` để chức năng tìm kiếm hoạt động đầy đủ.
+Lệnh này sẽ build site, tạo chỉ mục Pagefind và chạy bản preview tại:
 
-Nếu chỉ cần sửa nội dung nhanh và chưa cần search:
+```txt
+http://127.0.0.1:4321
+```
+
+Chạy nhanh khi chỉ cần chỉnh nội dung, chưa cần search:
 
 ```bash
 npm run dev:fast
 ```
 
-Lưu ý: Starlight/Pagefind chỉ tìm kiếm trong production build, nên `dev:fast` sẽ hiển thị cảnh báo search chưa khả dụng.
+Lưu ý: Starlight/Pagefind chỉ hoạt động đầy đủ trong production build, vì vậy `dev:fast` có thể hiển thị cảnh báo search chưa khả dụng.
 
 ## Build
 
@@ -57,25 +88,22 @@ npm run preview
 
 ## Deploy
 
-Repo này đã có GitHub Actions workflow tại `.github/workflows/deploy.yml` để deploy lên GitHub Pages.
-
-Các bước trên GitHub:
-
-1. Vào repository `JunnDung/csharp-cheat-sheet`.
-2. Mở `Settings` → `Pages`.
-3. Ở `Build and deployment`, chọn `Source: GitHub Actions`.
-4. Push code lên branch `main`.
-5. Đợi workflow `Deploy to GitHub Pages` chạy xong trong tab `Actions`.
-
-URL sau khi deploy:
+Dự án đã có workflow tại:
 
 ```txt
-https://junndung.github.io/csharp-cheat-sheet/
+.github/workflows/deploy.yml
 ```
 
-Build ra thư mục `dist/`, có thể deploy lên GitHub Pages, Vercel hoặc Netlify.
+Mỗi khi push lên branch `main`, GitHub Actions sẽ tự build và deploy website lên GitHub Pages.
 
-## Cấu trúc thư mục
+Nếu cần bật Pages lần đầu:
+
+1. Vào repository `JunnDung/csharp-cheat-sheet`.
+2. Mở `Settings` -> `Pages`.
+3. Ở `Build and deployment`, chọn `Source: GitHub Actions`.
+4. Vào tab `Actions` để theo dõi workflow deploy.
+
+## Cấu Trúc Thư Mục
 
 ```txt
 src/content/docs/
@@ -95,10 +123,18 @@ src/content/docs/
 └── references/
 ```
 
-## Thêm trang cheat sheet mới
+## Thêm Trang Cheat Sheet Mới
 
 1. Tạo file `.mdx` trong `src/content/docs/`.
-2. Thêm frontmatter `title`, `description`, `tags`.
-3. Viết theo format: ghi nhớ nhanh, cú pháp, ví dụ, lỗi thường gặp, từ khóa tìm kiếm.
+2. Thêm frontmatter gồm `title`, `description`, `tags`.
+3. Viết nội dung theo cấu trúc gợi ý: ghi nhớ nhanh, cú pháp, ví dụ, lỗi thường gặp, từ khóa tìm kiếm.
 4. Thêm trang vào `sidebar` trong `astro.config.mjs`.
-5. Nếu nội dung lấy từ tài liệu nền tảng, thêm link vào phần tham khảo hoặc trang `references/official-sources`.
+5. Nếu nội dung tham khảo từ tài liệu chính thức, thêm link nguồn ở cuối trang hoặc trong `references/official-sources`.
+
+## Mục Tiêu Dự Án
+
+Dự án hướng tới một cheat sheet C# bằng tiếng Việt có thể dùng hằng ngày: đủ ngắn để tra nhanh, đủ chi tiết để hiểu đúng, và có nhiều ví dụ thực tế để người học chuyển từ lý thuyết sang code dễ hơn.
+
+## License
+
+Dự án dùng cho mục đích học tập và tham khảo.
