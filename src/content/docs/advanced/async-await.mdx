@@ -1,0 +1,73 @@
+---
+title: "Async / Await"
+description: "Cách dùng async, await, Task, Task<T> và lỗi thường gặp khi viết code bất đồng bộ C#."
+tags: ["csharp", "async", "await", "task", "asynchronous"]
+---
+
+## Ghi nhớ nhanh
+
+`async`/`await` giúp viết code bất đồng bộ dễ đọc.
+Dùng cho I/O như gọi API, đọc file, truy vấn database; không tự làm CPU-bound code nhanh hơn.
+
+## Cú pháp
+
+```csharp
+async Task<string> DownloadAsync(HttpClient client, string url)
+{
+    string html = await client.GetStringAsync(url);
+    return html;
+}
+```
+
+## Ví dụ
+
+```csharp
+async Task MainAsync()
+{
+    using var client = new HttpClient();
+    string html = await client.GetStringAsync("https://example.com");
+    Console.WriteLine(html.Length);
+}
+```
+
+### `Task` và `Task<T>`
+
+```csharp
+async Task SaveAsync()
+{
+    await File.WriteAllTextAsync("note.txt", "hello");
+}
+
+async Task<int> CountLinesAsync()
+{
+    string[] lines = await File.ReadAllLinesAsync("note.txt");
+    return lines.Length;
+}
+```
+
+## Khi nào dùng async?
+
+| Tình huống | Nên dùng |
+| --- | --- |
+| Gọi HTTP API | Có |
+| Đọc/ghi file | Có |
+| Truy vấn database | Có |
+| Tính toán CPU nặng | Không mặc định; cân nhắc background worker |
+
+## Lỗi thường gặp
+
+- Quên `await`, biến nhận về là `Task` thay vì kết quả.
+- Dùng `.Result` hoặc `.Wait()` dễ gây deadlock/block thread.
+- Lạm dụng `async void`; chỉ nên dùng cho event handler.
+
+```csharp
+// Nên
+string text = await File.ReadAllTextAsync("a.txt");
+
+// Tránh
+string text2 = File.ReadAllTextAsync("a.txt").Result;
+```
+
+## Từ khóa tìm kiếm
+
+`async`, `await`, `Task`, `Task<T>`, `bất đồng bộ`, `asynchronous`, `async void`, `.Result`, `Wait`, `I/O`

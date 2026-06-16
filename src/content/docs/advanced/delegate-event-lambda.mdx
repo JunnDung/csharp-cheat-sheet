@@ -1,0 +1,75 @@
+---
+title: "Delegate, Event, Lambda"
+description: "Delegate, lambda, Func, Action, Predicate và event cơ bản trong C#."
+tags: ["csharp", "delegate", "event", "lambda", "func", "action"]
+---
+
+## Ghi nhớ nhanh
+
+Delegate là kiểu đại diện cho method. Lambda là cú pháp gọn để viết function inline.
+Event dùng để thông báo khi một hành động xảy ra.
+
+## Cú pháp
+
+```csharp
+delegate int MathOp(int a, int b);
+
+MathOp add = (a, b) => a + b;
+Console.WriteLine(add(2, 3));
+```
+
+## Ví dụ
+
+### Lambda
+
+```csharp
+var numbers = new List<int> { 1, 2, 3, 4 };
+var evens = numbers.Where(n => n % 2 == 0);
+```
+
+### `Func`, `Action`, `Predicate`
+
+```csharp
+Func<int, int, int> sum = (a, b) => a + b;
+Action<string> print = message => Console.WriteLine(message);
+Predicate<int> isAdult = age => age >= 18;
+```
+
+### Event cơ bản
+
+```csharp
+class Button
+{
+    public event Action? Clicked;
+
+    public void Click()
+    {
+        Clicked?.Invoke();
+    }
+}
+
+var button = new Button();
+button.Clicked += () => Console.WriteLine("Clicked");
+button.Click();
+```
+
+## Bảng tra nhanh
+
+| Cú pháp | Ý nghĩa |
+| --- | --- |
+| `delegate` | Khai báo kiểu method |
+| `=>` | Lambda expression |
+| `Func<T,TResult>` | Có return |
+| `Action<T>` | Không return |
+| `Predicate<T>` | Nhận T, trả bool |
+| `event` | Cơ chế publish/subscribe |
+
+## Lỗi thường gặp
+
+- Invoke event không kiểm tra null.
+- Lambda quá dài, nên tách method có tên.
+- Nhầm `Func` có return với `Action` không return.
+
+## Từ khóa tìm kiếm
+
+`delegate`, `event`, `lambda`, `biểu thức lambda`, `Func`, `Action`, `Predicate`, `callback`, `publish subscribe`

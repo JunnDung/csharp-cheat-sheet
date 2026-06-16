@@ -1,0 +1,76 @@
+---
+title: "Exception Handling"
+description: "Cách xử lý lỗi bằng try, catch, finally, throw và custom exception trong C#."
+tags: ["csharp", "exception", "try-catch", "error-handling"]
+---
+
+## Ghi nhớ nhanh
+
+Exception là lỗi xảy ra khi chương trình đang chạy.
+Bắt lỗi ở nơi có thể xử lý được, không nuốt lỗi im lặng.
+
+## Cú pháp
+
+```csharp
+try
+{
+    int number = int.Parse("abc");
+}
+catch (FormatException ex)
+{
+    Console.WriteLine($"Sai định dạng: {ex.Message}");
+}
+finally
+{
+    Console.WriteLine("Luôn chạy");
+}
+```
+
+## Ví dụ
+
+### `throw`
+
+```csharp
+void Withdraw(decimal amount)
+{
+    if (amount <= 0)
+    {
+        throw new ArgumentException("Amount must be positive");
+    }
+}
+```
+
+### Custom exception
+
+```csharp
+class NotEnoughBalanceException : Exception
+{
+    public NotEnoughBalanceException(string message) : base(message)
+    {
+    }
+}
+```
+
+```csharp
+throw new NotEnoughBalanceException("Số dư không đủ");
+```
+
+## Bảng tra nhanh
+
+| Cú pháp | Ý nghĩa |
+| --- | --- |
+| `try` | Khối code có thể lỗi |
+| `catch` | Bắt và xử lý lỗi |
+| `finally` | Luôn chạy sau try/catch |
+| `throw` | Ném lỗi |
+| `Exception` | Lớp gốc của exception |
+
+## Lỗi thường gặp
+
+- `catch (Exception)` quá rộng rồi không log gì.
+- Dùng exception cho luồng logic bình thường.
+- `throw ex;` làm mất stack trace; dùng `throw;`.
+
+## Từ khóa tìm kiếm
+
+`exception`, `xử lý lỗi`, `try`, `catch`, `finally`, `throw`, `custom exception`, `FormatException`, `ArgumentException`

@@ -1,0 +1,84 @@
+---
+title: "OOP"
+description: "Class, object, field, property, constructor, access modifier và bốn tính chất OOP trong C#."
+tags: ["csharp", "oop", "class", "object", "inheritance"]
+---
+
+## Ghi nhớ nhanh
+
+OOP tổ chức code quanh object. Class là bản thiết kế, object là instance được tạo từ class.
+Bốn ý chính: đóng gói, kế thừa, đa hình, trừu tượng.
+
+## Cú pháp
+
+```csharp
+class Person
+{
+    private string name;
+
+    public int Age { get; set; }
+
+    public Person(string name)
+    {
+        this.name = name;
+    }
+
+    public void SayHi()
+    {
+        Console.WriteLine($"Hi, I am {name}");
+    }
+}
+```
+
+## Ví dụ
+
+```csharp
+Person p = new Person("Dung");
+p.Age = 20;
+p.SayHi();
+```
+
+## Bảng tra nhanh
+
+| Khái niệm | Ghi nhớ | Ví dụ |
+| --- | --- | --- |
+| Class | Bản thiết kế | `class User` |
+| Object | Đối tượng tạo từ class | `new User()` |
+| Field | Biến bên trong class | `private int age;` |
+| Property | Truy cập dữ liệu có kiểm soát | `public int Age { get; set; }` |
+| Constructor | Hàm chạy khi tạo object | `public User(...)` |
+| `static` | Thuộc về class, không cần object | `Math.Round()` |
+| `sealed` | Không cho kế thừa | `sealed class Config` |
+
+## Access modifier
+
+| Modifier | Phạm vi |
+| --- | --- |
+| `public` | Truy cập mọi nơi |
+| `private` | Chỉ trong class |
+| `protected` | Trong class và class con |
+| `internal` | Trong cùng assembly/project |
+
+## Kế thừa và đa hình
+
+```csharp
+class Animal
+{
+    public virtual void Speak() => Console.WriteLine("...");
+}
+
+class Dog : Animal
+{
+    public override void Speak() => Console.WriteLine("Woof");
+}
+```
+
+## Lỗi thường gặp
+
+- Để field `public` thay vì dùng property.
+- Kế thừa quá sâu làm code khó sửa.
+- Quên `virtual` ở method lớp cha nên không `override` được.
+
+## Từ khóa tìm kiếm
+
+`oop`, `lập trình hướng đối tượng`, `class`, `lớp`, `object`, `đối tượng`, `field`, `property`, `constructor`, `public`, `private`, `protected`, `internal`, `inheritance`, `polymorphism`, `encapsulation`, `abstraction`, `virtual`, `override`, `static`, `sealed`

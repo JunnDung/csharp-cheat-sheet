@@ -1,0 +1,61 @@
+---
+title: "String"
+description: "Các thao tác string C# thường dùng: nối chuỗi, interpolation, Contains, Split, Trim và Replace."
+tags: ["csharp", "string", "text", "interpolation"]
+---
+
+## Ghi nhớ nhanh
+
+`string` là chuỗi ký tự và là reference type bất biến (immutable).
+Mỗi thao tác như `Replace`, `Trim`, `ToUpper` trả về chuỗi mới.
+
+## Cú pháp
+
+```csharp
+string name = "Dung";
+string message = "Hello " + name;
+string better = $"Hello {name}";
+```
+
+## Ví dụ
+
+| Method | Ví dụ ngắn |
+| --- | --- |
+| `Length` | `"CSharp".Length` |
+| `Contains` | `text.Contains("C#")` |
+| `StartsWith` | `name.StartsWith("A")` |
+| `EndsWith` | `file.EndsWith(".txt")` |
+| `Substring` | `text.Substring(0, 3)` |
+| `Replace` | `text.Replace("old", "new")` |
+| `Split` | `csv.Split(',')` |
+| `Trim` | `input.Trim()` |
+| `ToUpper` | `name.ToUpper()` |
+| `ToLower` | `name.ToLower()` |
+
+```csharp
+string title = "  C# Cheat Sheet  ";
+
+Console.WriteLine(title.Trim());
+Console.WriteLine(title.Contains("C#"));
+Console.WriteLine(title.Replace("Cheat", "Quick"));
+```
+
+```csharp
+string csv = "red,green,blue";
+string[] colors = csv.Split(',');
+
+foreach (string color in colors)
+{
+    Console.WriteLine(color);
+}
+```
+
+## Lỗi thường gặp
+
+- Quên string là immutable: `text.Trim();` không tự đổi `text`.
+- Dùng `Substring` với index vượt độ dài chuỗi.
+- So sánh không xét culture/case khi xử lý dữ liệu người dùng.
+
+## Từ khóa tìm kiếm
+
+`string`, `chuỗi`, `interpolation`, `nối chuỗi`, `Contains`, `StartsWith`, `EndsWith`, `Substring`, `Replace`, `Split`, `Trim`, `ToUpper`, `ToLower`

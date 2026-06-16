@@ -1,0 +1,76 @@
+---
+title: "Vòng lặp"
+description: "Cách dùng for, while, do while, foreach, break và continue trong C#."
+tags: ["csharp", "loop", "for", "while", "foreach"]
+---
+
+## Ghi nhớ nhanh
+
+Vòng lặp dùng để chạy lại một khối code.
+`foreach` phù hợp khi duyệt collection; `for` phù hợp khi cần index.
+
+## Cú pháp
+
+| Vòng lặp | Khi nào dùng |
+| --- | --- |
+| `for` | Biết số lần lặp hoặc cần index |
+| `while` | Lặp khi điều kiện còn đúng |
+| `do while` | Chạy ít nhất 1 lần |
+| `foreach` | Duyệt từng phần tử trong collection |
+
+```csharp
+for (int i = 0; i < 5; i++)
+{
+    Console.WriteLine(i);
+}
+```
+
+## Ví dụ
+
+```csharp
+int count = 0;
+while (count < 3)
+{
+    Console.WriteLine(count);
+    count++;
+}
+```
+
+```csharp
+int choice;
+do
+{
+    choice = 0;
+    Console.WriteLine("Menu chạy ít nhất một lần");
+} while (choice != 0);
+```
+
+```csharp
+var names = new List<string> { "An", "Binh", "Chi" };
+
+foreach (string name in names)
+{
+    Console.WriteLine(name);
+}
+```
+
+### `break` và `continue`
+
+```csharp
+for (int i = 1; i <= 5; i++)
+{
+    if (i == 3) continue;
+    if (i == 5) break;
+    Console.WriteLine(i);
+}
+```
+
+## Lỗi thường gặp
+
+- Quên tăng biến đếm trong `while`, gây vòng lặp vô hạn.
+- Xóa phần tử khỏi collection khi đang `foreach`.
+- Dùng `break` khi thật ra cần `continue`.
+
+## Từ khóa tìm kiếm
+
+`loop`, `vòng lặp`, `for`, `while`, `do while`, `foreach`, `break`, `continue`, `duyệt danh sách`

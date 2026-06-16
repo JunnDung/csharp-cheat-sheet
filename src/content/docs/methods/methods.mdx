@@ -1,0 +1,87 @@
+---
+title: "Hàm / Method"
+description: "Method C# có return, void, parameter, optional parameter, overload, ref, out và expression-bodied method."
+tags: ["csharp", "method", "function", "parameter"]
+---
+
+## Ghi nhớ nhanh
+
+Method gom code thành khối có tên để tái sử dụng.
+Method có thể trả về giá trị hoặc chỉ thực thi hành động với `void`.
+
+## Cú pháp
+
+```csharp
+int Add(int a, int b)
+{
+    return a + b;
+}
+
+void Print(string message)
+{
+    Console.WriteLine(message);
+}
+```
+
+## Ví dụ
+
+### Parameter, optional parameter, named argument
+
+```csharp
+void Greet(string name, string prefix = "Hello")
+{
+    Console.WriteLine($"{prefix}, {name}");
+}
+
+Greet("Dung");
+Greet(name: "An", prefix: "Hi");
+```
+
+### Method overloading
+
+```csharp
+int Sum(int a, int b) => a + b;
+double Sum(double a, double b) => a + b;
+```
+
+### `ref` và `out`
+
+```csharp
+void Increase(ref int number)
+{
+    number++;
+}
+
+bool TryParseAge(string input, out int age)
+{
+    return int.TryParse(input, out age);
+}
+```
+
+### Expression-bodied method
+
+```csharp
+bool IsAdult(int age) => age >= 18;
+```
+
+## Bảng tra nhanh
+
+| Cú pháp | Ý nghĩa |
+| --- | --- |
+| `void` | Không trả về giá trị |
+| `return` | Trả kết quả |
+| Optional parameter | Tham số có giá trị mặc định |
+| Named argument | Gọi tham số bằng tên |
+| Overload | Nhiều method cùng tên, khác tham số |
+| `ref` | Truyền biến để method sửa trực tiếp |
+| `out` | Method bắt buộc gán giá trị đầu ra |
+
+## Lỗi thường gặp
+
+- Method có kiểu trả về nhưng quên `return`.
+- Lạm dụng `ref`, làm code khó đoán.
+- Overload quá nhiều khiến API khó đọc.
+
+## Từ khóa tìm kiếm
+
+`method`, `function`, `hàm`, `parameter`, `tham số`, `optional parameter`, `named argument`, `overloading`, `ref`, `out`, `expression-bodied`

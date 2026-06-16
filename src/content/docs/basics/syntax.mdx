@@ -1,0 +1,76 @@
+---
+title: "Cú pháp cơ bản"
+description: "Các cú pháp C# nhập môn: using, namespace, class, Main, Console và comment."
+tags: ["csharp", "syntax", "basic", "console"]
+---
+
+## Ghi nhớ nhanh
+
+C# phân biệt chữ hoa/thường. Lệnh thường kết thúc bằng `;`.
+Code có thể viết theo kiểu đầy đủ với `Main` hoặc kiểu rút gọn top-level statements.
+
+## Cú pháp
+
+| Cú pháp | Dùng để làm gì | Ví dụ |
+| --- | --- | --- |
+| `using` | Import namespace | `using System.Text;` |
+| `namespace` | Nhóm class | `namespace MyApp;` |
+| `class` | Khai báo lớp | `class Program { }` |
+| `Main` | Điểm bắt đầu chương trình | `static void Main()` |
+| `//` | Comment 1 dòng | `// ghi chú` |
+| `/* */` | Comment nhiều dòng | `/* note */` |
+
+```csharp
+using System;
+
+namespace MyApp;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello");
+    }
+}
+```
+
+## Ví dụ
+
+### `Console.WriteLine`
+
+```csharp
+Console.WriteLine("Xin chào C#");
+Console.WriteLine(10 + 5);
+```
+
+### `Console.ReadLine`
+
+```csharp
+Console.Write("Tên của bạn: ");
+string? name = Console.ReadLine();
+Console.WriteLine($"Xin chào {name}");
+```
+
+### String interpolation
+
+```csharp
+string name = "Dung";
+int age = 20;
+Console.WriteLine($"{name} - {age} tuổi");
+```
+
+### Top-level statements
+
+```csharp
+Console.WriteLine("Không cần class Program khi viết app nhỏ.");
+```
+
+## Lỗi thường gặp
+
+- Quên dấu `;` ở cuối câu lệnh.
+- Viết sai hoa/thường: `console.writeline` không đúng.
+- Dùng `Console.ReadLine()` nhưng quên xử lý giá trị có thể là `null`.
+
+## Từ khóa tìm kiếm
+
+`syntax`, `cú pháp`, `using`, `namespace`, `class`, `Main`, `Console.WriteLine`, `Console.ReadLine`, `comment`, `top-level statements`

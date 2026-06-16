@@ -1,0 +1,96 @@
+---
+title: "ASP.NET Core cơ bản"
+description: "Cheat sheet ASP.NET Core: Minimal API, Controller, routing, middleware, DI, DTO, status code và Swagger."
+tags: ["csharp", "aspnet-core", "minimal-api", "web-api"]
+---
+
+## Ghi nhớ nhanh
+
+ASP.NET Core dùng để xây web app và Web API trên .NET.
+Minimal API gọn cho API nhỏ; Controller phù hợp khi project lớn và cần tổ chức rõ.
+
+## Cú pháp
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
+
+var app = builder.Build();
+
+app.UseSwagger();
+app.UseSwaggerUI();
+
+app.MapGet("/", () => "Hello API");
+app.Run();
+```
+
+## Ví dụ Minimal API CRUD ngắn
+
+```csharp
+var todos = new List<TodoDto>();
+
+app.MapGet("/todos", () => todos);
+
+app.MapGet("/todos/{id:int}", (int id) =>
+    todos.FirstOrDefault(t => t.Id == id) is { } todo
+        ? Results.Ok(todo)
+        : Results.NotFound());
+
+app.MapPost("/todos", (TodoDto todo) =>
+{
+    todos.Add(todo);
+    return Results.Created($"/todos/{todo.Id}", todo);
+});
+
+app.MapPut("/todos/{id:int}", (int id, TodoDto input) =>
+{
+    int index = todos.FindIndex(t => t.Id == id);
+    if (index < 0) return Results.NotFound();
+    todos[index] = input with { Id = id };
+    return Results.NoContent();
+});
+
+app.MapDelete("/todos/{id:int}", (int id) =>
+{
+    todos.RemoveAll(t => t.Id == id);
+    return Results.NoContent();
+});
+
+public record TodoDto(int Id, string Title, bool Done);
+```
+
+## Bảng tra nhanh
+
+| Khái niệm | Ghi nhớ |
+| --- | --- |
+| Minimal API | Khai báo endpoint trực tiếp bằng `MapGet`, `MapPost` |
+| Controller | Class chứa action API |
+| Routing | Map URL tới handler |
+| Middleware | Code chạy trong HTTP pipeline |
+| DI | Inject service qua constructor/parameter |
+| DTO | Object truyền dữ liệu request/response |
+| Status Code | `200`, `201`, `400`, `404`, `500` |
+| Swagger | UI test API |
+
+## Controller mẫu
+
+```csharp
+[ApiController]
+[Route("api/[controller]")]
+public class ProductsController : ControllerBase
+{
+    [HttpGet]
+    public IActionResult GetAll() => Ok(new[] { "Mouse", "Keyboard" });
+}
+```
+
+## Lỗi thường gặp
+
+- Quên gọi `app.MapControllers()` khi dùng Controller.
+- Trả entity database trực tiếp thay vì DTO.
+- Thiếu status code rõ ràng cho lỗi validation/not found.
+
+## Từ khóa tìm kiếm
+
+`ASP.NET Core`, `Minimal API`, `Controller`, `routing`, `middleware`, `dependency injection`, `DI`, `DTO`, `status code`, `Swagger`, `Web API`

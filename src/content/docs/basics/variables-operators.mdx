@@ -1,0 +1,71 @@
+---
+title: "Biến, hằng và toán tử"
+description: "Cách khai báo biến, const, readonly và các toán tử C# thường dùng."
+tags: ["csharp", "variables", "operators", "const", "readonly"]
+---
+
+## Ghi nhớ nhanh
+
+Biến lưu giá trị có thể thay đổi. `const` cố định lúc compile. `readonly` gán trong khai báo hoặc constructor.
+
+## Cú pháp
+
+```csharp
+int age = 20;
+const double Pi = 3.14159;
+
+class User
+{
+    public readonly DateTime CreatedAt = DateTime.Now;
+}
+```
+
+## Toán tử thường dùng
+
+| Nhóm | Toán tử | Ví dụ |
+| --- | --- | --- |
+| Số học | `+`, `-`, `*`, `/`, `%` | `10 % 3` |
+| So sánh | `==`, `!=`, `>`, `<`, `>=`, `<=` | `age >= 18` |
+| Logic | `&&`, `||`, `!` | `isAdmin && active` |
+| Gán | `=`, `+=`, `-=`, `*=`, `/=` | `total += 5` |
+| Null coalescing | `??` | `name ?? "Guest"` |
+| Null conditional | `?.` | `user?.Email` |
+| Ternary | `? :` | `age >= 18 ? "Adult" : "Minor"` |
+| Tăng/giảm | `++`, `--` | `count++` |
+
+## Ví dụ
+
+```csharp
+string? name = null;
+string displayName = name ?? "Khách";
+
+User? user = GetUser();
+string? email = user?.Email;
+
+int score = 8;
+string result = score >= 5 ? "Pass" : "Fail";
+```
+
+```csharp
+int total = 10;
+total += 5; // 15
+total--;   // 14
+```
+
+## `const` vs `readonly`
+
+| Tiêu chí | `const` | `readonly` |
+| --- | --- | --- |
+| Gán lúc | Compile time | Runtime |
+| Dùng với | Giá trị bất biến đơn giản | Giá trị tính khi tạo object |
+| Ví dụ | `const int Max = 10;` | `readonly Guid Id = Guid.NewGuid();` |
+
+## Lỗi thường gặp
+
+- So sánh string bằng `==` mà quên xử lý hoa/thường.
+- Dùng `/` với `int` và bất ngờ bị chia nguyên.
+- Dùng `?.` rồi quên kết quả vẫn có thể là `null`.
+
+## Từ khóa tìm kiếm
+
+`variable`, `biến`, `constant`, `hằng`, `operator`, `toán tử`, `const`, `readonly`, `??`, `?.`, `ternary`, `++`, `--`

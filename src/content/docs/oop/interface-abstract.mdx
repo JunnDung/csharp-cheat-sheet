@@ -1,0 +1,76 @@
+---
+title: "Interface và Abstract Class"
+description: "So sánh interface và abstract class, khi nào dùng từng loại trong C#."
+tags: ["csharp", "interface", "abstract-class", "oop"]
+---
+
+## Ghi nhớ nhanh
+
+Interface mô tả khả năng/hợp đồng. Abstract class là class nền có thể chứa code dùng chung.
+Một class có thể implement nhiều interface nhưng chỉ kế thừa một class.
+
+## Cú pháp
+
+```csharp
+interface ILogger
+{
+    void Log(string message);
+}
+
+abstract class Animal
+{
+    public abstract void Speak();
+
+    public void Sleep()
+    {
+        Console.WriteLine("Sleeping");
+    }
+}
+```
+
+## Ví dụ
+
+```csharp
+class ConsoleLogger : ILogger
+{
+    public void Log(string message)
+    {
+        Console.WriteLine(message);
+    }
+}
+```
+
+```csharp
+class Cat : Animal
+{
+    public override void Speak()
+    {
+        Console.WriteLine("Meow");
+    }
+}
+```
+
+## So sánh
+
+| Tiêu chí | Interface | Abstract Class |
+| --- | --- | --- |
+| Mục đích | Hợp đồng hành vi | Class nền dùng chung |
+| Kế thừa | Implement nhiều interface | Chỉ kế thừa một class |
+| State/field | Hạn chế | Có field/property |
+| Constructor | Không dùng như class thường | Có constructor |
+| Khi dùng | Nhiều class khác nhau cùng khả năng | Các class cùng họ, cần code chung |
+
+## Khi nào dùng?
+
+- Dùng interface cho `ILogger`, `IRepository`, `IPaymentProvider`.
+- Dùng abstract class cho `Animal`, `BaseEntity`, `ControllerBase`.
+
+## Lỗi thường gặp
+
+- Cho quá nhiều method vào một interface.
+- Dùng abstract class chỉ để ép method, trong khi interface gọn hơn.
+- Nhầm `abstract` với `virtual`: abstract bắt buộc override, virtual có implementation mặc định.
+
+## Từ khóa tìm kiếm
+
+`interface`, `giao diện`, `abstract class`, `lớp trừu tượng`, `implements`, `override`, `contract`, `base class`, `oop`

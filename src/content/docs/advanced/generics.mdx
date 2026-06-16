@@ -1,0 +1,79 @@
+---
+title: "Generics"
+description: "Generic method, generic class, T và constraint where trong C#."
+tags: ["csharp", "generics", "generic-method", "generic-class"]
+---
+
+## Ghi nhớ nhanh
+
+Generics cho phép viết code dùng lại với nhiều kiểu dữ liệu mà vẫn type-safe.
+`T` thường là tên type parameter.
+
+## Cú pháp
+
+```csharp
+T Echo<T>(T value)
+{
+    return value;
+}
+
+int number = Echo(10);
+string text = Echo("hello");
+```
+
+## Ví dụ
+
+### Generic class
+
+```csharp
+class Box<T>
+{
+    public T Value { get; set; }
+
+    public Box(T value)
+    {
+        Value = value;
+    }
+}
+
+var intBox = new Box<int>(10);
+var stringBox = new Box<string>("C#");
+```
+
+### Constraint `where`
+
+```csharp
+class Repository<T> where T : class
+{
+    private readonly List<T> items = new();
+
+    public void Add(T item) => items.Add(item);
+}
+```
+
+```csharp
+T Create<T>() where T : new()
+{
+    return new T();
+}
+```
+
+## Bảng tra nhanh
+
+| Cú pháp | Ý nghĩa |
+| --- | --- |
+| `T` | Type parameter |
+| `List<T>` | List generic |
+| `where T : class` | T phải là reference type |
+| `where T : struct` | T phải là value type |
+| `where T : new()` | T phải có constructor không tham số |
+
+## Lỗi thường gặp
+
+- Dùng `object` thay cho generic rồi phải ép kiểu thủ công.
+- Đặt constraint quá chặt, làm class khó tái sử dụng.
+- Quên `new()` constraint nhưng lại gọi `new T()`.
+
+## Từ khóa tìm kiếm
+
+`generics`, `generic`, `kiểu tổng quát`, `T`, `Box<T>`, `Repository<T>`, `where`, `constraint`, `List<T>`

@@ -1,0 +1,82 @@
+---
+title: "Tổng quan C#"
+description: "C# là gì, dùng để làm gì, khác .NET ra sao và cách chạy chương trình đầu tiên."
+tags: ["csharp", "overview", "dotnet", "program-cs"]
+---
+
+## Ghi nhớ nhanh
+
+C# là ngôn ngữ lập trình hiện đại, mạnh về ứng dụng web, desktop, game, mobile, cloud và backend.
+.NET là nền tảng/runtime + thư viện để chạy ứng dụng C#.
+
+| Cần tra | Đi tới |
+| --- | --- |
+| Cú pháp nhập môn | Cú pháp cơ bản |
+| Kiểu dữ liệu, biến | Kiểu dữ liệu, Biến và toán tử |
+| Luồng chạy | Điều kiện, Vòng lặp |
+| OOP | OOP, Interface và Abstract Class |
+| Backend | ASP.NET Core, EF Core |
+| Game | Unity C# |
+
+## C# dùng để làm gì?
+
+| Mảng | Ví dụ |
+| --- | --- |
+| Web API | ASP.NET Core Minimal API, MVC |
+| Desktop | WinForms, WPF, MAUI |
+| Game | Unity |
+| Data | Tool xử lý file, JSON, database |
+| Cloud | Worker service, serverless, microservice |
+
+## C# khác .NET như thế nào?
+
+| Khái niệm | Ý nghĩa |
+| --- | --- |
+| C# | Ngôn ngữ lập trình |
+| .NET | Nền tảng chạy C#, gồm runtime, SDK, thư viện |
+| CLR | Runtime thực thi mã .NET |
+| SDK | Bộ công cụ: `dotnet new`, `dotnet run`, `dotnet build` |
+
+## Cú pháp
+
+```bash
+dotnet new console -n HelloCSharp
+cd HelloCSharp
+dotnet run
+```
+
+```csharp
+Console.WriteLine("Hello, C#!");
+```
+
+## Cấu trúc `Program.cs`
+
+```csharp
+using System;
+
+namespace Demo;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Hello");
+    }
+}
+```
+
+Top-level statements rút gọn:
+
+```csharp
+Console.WriteLine("Hello");
+```
+
+## Lỗi thường gặp
+
+- Cài runtime nhưng thiếu SDK nên không có lệnh `dotnet`.
+- Nhầm C# là framework; thực tế C# là ngôn ngữ, .NET là nền tảng.
+- Quên lưu file trước khi chạy lại.
+
+## Từ khóa tìm kiếm
+
+`csharp`, `c#`, `dotnet`, `.NET`, `ngôn ngữ C#`, `Program.cs`, `top-level statements`, `chạy chương trình C#`

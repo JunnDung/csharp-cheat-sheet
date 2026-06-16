@@ -1,0 +1,83 @@
+---
+title: "Điều kiện"
+description: "Cách dùng if, else if, else, switch, switch expression và pattern matching cơ bản."
+tags: ["csharp", "condition", "if", "switch", "pattern-matching"]
+---
+
+## Ghi nhớ nhanh
+
+Dùng điều kiện để chọn nhánh chạy code.
+`switch expression` gọn khi cần trả về một giá trị theo nhiều trường hợp.
+
+## Cú pháp
+
+```csharp
+if (score >= 9)
+{
+    Console.WriteLine("Excellent");
+}
+else if (score >= 7)
+{
+    Console.WriteLine("Good");
+}
+else
+{
+    Console.WriteLine("Try again");
+}
+```
+
+## Ví dụ
+
+### `switch`
+
+```csharp
+string role = "admin";
+
+switch (role)
+{
+    case "admin":
+        Console.WriteLine("Full access");
+        break;
+    case "user":
+        Console.WriteLine("Limited access");
+        break;
+    default:
+        Console.WriteLine("Guest");
+        break;
+}
+```
+
+### Switch expression
+
+```csharp
+int score = 8;
+
+string rank = score switch
+{
+    >= 9 => "Excellent",
+    >= 7 => "Good",
+    >= 5 => "Average",
+    _ => "Fail"
+};
+```
+
+### Pattern matching cơ bản
+
+```csharp
+object value = "hello";
+
+if (value is string text)
+{
+    Console.WriteLine(text.ToUpper());
+}
+```
+
+## Lỗi thường gặp
+
+- Quên `break` trong `switch` kiểu statement.
+- Viết điều kiện quá dài; nên tách biến boolean có tên rõ.
+- Dùng `_` trong switch expression trước các case cụ thể.
+
+## Từ khóa tìm kiếm
+
+`if`, `else`, `else if`, `condition`, `điều kiện`, `switch`, `switch expression`, `pattern matching`, `is`

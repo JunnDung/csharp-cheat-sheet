@@ -1,0 +1,61 @@
+---
+title: "DateTime"
+description: "Tra nhanh DateTime, format ngày, cộng trừ ngày, so sánh ngày và TimeSpan."
+tags: ["csharp", "datetime", "timespan", "date"]
+---
+
+## Ghi nhớ nhanh
+
+`DateTime` lưu ngày giờ. `TimeSpan` lưu khoảng thời gian.
+Dùng format string để hiển thị ngày theo nhu cầu.
+
+## Cú pháp
+
+```csharp
+DateTime now = DateTime.Now;
+DateTime today = DateTime.Today;
+DateTime birthday = new DateTime(2000, 5, 20);
+```
+
+## Ví dụ
+
+| Tác vụ | Code |
+| --- | --- |
+| Lấy hiện tại | `DateTime.Now` |
+| Lấy hôm nay lúc 00:00 | `DateTime.Today` |
+| Tạo ngày | `new DateTime(2026, 6, 16)` |
+| Format | `now.ToString("dd/MM/yyyy")` |
+| Cộng ngày | `now.AddDays(7)` |
+| Trừ tháng | `now.AddMonths(-1)` |
+| So sánh | `a > b` |
+
+```csharp
+DateTime start = DateTime.Today;
+DateTime deadline = start.AddDays(14);
+
+Console.WriteLine(deadline.ToString("dd/MM/yyyy"));
+```
+
+```csharp
+TimeSpan diff = deadline - start;
+Console.WriteLine(diff.TotalDays); // 14
+```
+
+## Format thường dùng
+
+| Format | Kết quả mẫu |
+| --- | --- |
+| `dd/MM/yyyy` | `16/06/2026` |
+| `yyyy-MM-dd` | `2026-06-16` |
+| `HH:mm:ss` | `09:30:00` |
+| `dd/MM/yyyy HH:mm` | `16/06/2026 09:30` |
+
+## Lỗi thường gặp
+
+- Nhầm `DateTime.Now` với `DateTime.UtcNow`.
+- Parse ngày theo format máy khác nhau.
+- So sánh ngày giờ nhưng chỉ muốn so sánh ngày; dùng `.Date`.
+
+## Từ khóa tìm kiếm
+
+`DateTime`, `ngày giờ`, `DateTime.Now`, `DateTime.Today`, `format date`, `AddDays`, `TimeSpan`, `so sánh ngày`

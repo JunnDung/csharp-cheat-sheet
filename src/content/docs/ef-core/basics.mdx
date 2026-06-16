@@ -1,0 +1,107 @@
+---
+title: "Entity Framework Core cơ bản"
+description: "Cheat sheet EF Core: DbContext, DbSet, entity, migration, CRUD, relationship, Code First và connection string."
+tags: ["csharp", "ef-core", "entity-framework", "database"]
+---
+
+## Ghi nhớ nhanh
+
+EF Core là ORM giúp thao tác database bằng C# object.
+Code First thường bắt đầu từ entity class, rồi tạo migration để cập nhật database.
+
+## Cú pháp
+
+```csharp
+public class AppDbContext : DbContext
+{
+    public DbSet<Product> Products => Set<Product>();
+
+    public AppDbContext(DbContextOptions<AppDbContext> options)
+        : base(options)
+    {
+    }
+}
+
+public class Product
+{
+    public int Id { get; set; }
+    public string Name { get; set; } = "";
+    public decimal Price { get; set; }
+}
+```
+
+## Lệnh thường dùng
+
+```bash
+dotnet ef migrations add InitialCreate
+dotnet ef database update
+```
+
+```bash
+dotnet add package Microsoft.EntityFrameworkCore.SqlServer
+dotnet add package Microsoft.EntityFrameworkCore.Design
+```
+
+## Ví dụ CRUD
+
+```csharp
+// Create
+db.Products.Add(new Product { Name = "Mouse", Price = 150000 });
+await db.SaveChangesAsync();
+
+// Read
+List<Product> products = await db.Products.ToListAsync();
+
+// Update
+Product? product = await db.Products.FindAsync(1);
+if (product is not null)
+{
+    product.Price = 120000;
+    await db.SaveChangesAsync();
+}
+
+// Delete
+if (product is not null)
+{
+    db.Products.Remove(product);
+    await db.SaveChangesAsync();
+}
+```
+
+## Relationship cơ bản
+
+```csharp
+public class Order
+{
+    public int Id { get; set; }
+    public List<OrderItem> Items { get; set; } = new();
+}
+
+public class OrderItem
+{
+    public int Id { get; set; }
+    public int OrderId { get; set; }
+    public Order Order { get; set; } = null!;
+}
+```
+
+## Bảng tra nhanh
+
+| Khái niệm | Ghi nhớ |
+| --- | --- |
+| `DbContext` | Đại diện session với database |
+| `DbSet<T>` | Bảng/entity set |
+| Entity | Class map tới bảng |
+| Migration | Phiên bản thay đổi schema |
+| Code First | Tạo database từ code |
+| Connection string | Chuỗi kết nối database |
+
+## Lỗi thường gặp
+
+- Quên `SaveChangesAsync()` nên dữ liệu không lưu.
+- Query bị N+1 khi load relationship.
+- Đưa connection string thật lên Git.
+
+## Từ khóa tìm kiếm
+
+`EF Core`, `Entity Framework Core`, `DbContext`, `DbSet`, `Entity`, `Migration`, `CRUD`, `Relationship`, `Code First`, `connection string`, `dotnet ef`

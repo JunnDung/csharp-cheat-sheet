@@ -1,0 +1,401 @@
+---
+title: "Câu hỏi phỏng vấn nhanh"
+description: "Bộ 45 câu hỏi phỏng vấn C# ngắn theo nhóm Basic, OOP, Collection, LINQ, Async, .NET, ASP.NET Core, EF Core và Unity."
+tags: ["csharp", "interview", "questions", "quick-review"]
+---
+
+## Ghi nhớ nhanh
+
+Mỗi câu trả lời chỉ giữ ý chính để ôn nhanh.
+Khi phỏng vấn, ưu tiên giải thích bằng ví dụ nhỏ thay vì định nghĩa dài.
+
+## Basic C#
+
+### 1. C# là gì?
+
+**Trả lời nhanh:**  
+C# là ngôn ngữ lập trình hướng đối tượng, type-safe, chạy chủ yếu trên nền tảng .NET.
+
+Tags: `basic`, `easy`
+
+### 2. C# khác .NET thế nào?
+
+**Trả lời nhanh:**  
+C# là ngôn ngữ. .NET là runtime, SDK và thư viện để build/chạy app.
+
+Tags: `dotnet`, `easy`
+
+### 3. Value type và reference type khác nhau thế nào?
+
+**Trả lời nhanh:**  
+Value type giữ giá trị trực tiếp; reference type giữ tham chiếu tới object.
+
+```csharp
+int a = 10;
+string name = "An";
+```
+
+Tags: `data-type`, `medium`
+
+### 4. `var` có phải dynamic không?
+
+**Trả lời nhanh:**  
+Không. `var` vẫn được compiler suy ra kiểu tại compile time.
+
+```csharp
+var age = 20; // int
+```
+
+Tags: `var`, `easy`
+
+### 5. Nullable type dùng khi nào?
+
+**Trả lời nhanh:**  
+Dùng khi biến có thể không có giá trị.
+
+```csharp
+int? score = null;
+string? email = null;
+```
+
+Tags: `nullable`, `basic`
+
+## OOP
+
+### 6. Class và object khác nhau thế nào?
+
+**Trả lời nhanh:**  
+Class là bản thiết kế, object là đối tượng được tạo từ class.
+
+```csharp
+Player p = new Player();
+```
+
+Tags: `oop`, `easy`
+
+### 7. Encapsulation là gì?
+
+**Trả lời nhanh:**  
+Đóng gói dữ liệu, chỉ cho truy cập qua API/property có kiểm soát.
+
+Tags: `oop`, `encapsulation`
+
+### 8. Inheritance là gì?
+
+**Trả lời nhanh:**  
+Class con tái sử dụng hoặc mở rộng hành vi từ class cha.
+
+```csharp
+class Dog : Animal { }
+```
+
+Tags: `oop`, `inheritance`
+
+### 9. Polymorphism là gì?
+
+**Trả lời nhanh:**  
+Cùng một lời gọi method nhưng hành vi khác nhau theo object cụ thể.
+
+```csharp
+animal.Speak();
+```
+
+Tags: `oop`, `polymorphism`
+
+### 10. `virtual` và `override` dùng để làm gì?
+
+**Trả lời nhanh:**  
+`virtual` cho phép lớp con ghi đè. `override` thực hiện ghi đè.
+
+Tags: `oop`, `override`
+
+### 11. `abstract` khác `interface` thế nào?
+
+**Trả lời nhanh:**  
+Interface là hợp đồng; abstract class là class nền có thể chứa code chung.
+
+Tags: `oop`, `interface`, `abstract`
+
+### 12. `public`, `private`, `protected`, `internal` là gì?
+
+**Trả lời nhanh:**  
+Đây là access modifier quyết định phạm vi truy cập member/class.
+
+Tags: `access-modifier`, `oop`
+
+### 13. `static` nghĩa là gì?
+
+**Trả lời nhanh:**  
+Member thuộc về class, không thuộc object cụ thể.
+
+```csharp
+Math.Round(1.5);
+```
+
+Tags: `static`, `oop`
+
+### 14. `sealed` dùng khi nào?
+
+**Trả lời nhanh:**  
+Dùng để ngăn class bị kế thừa tiếp.
+
+Tags: `sealed`, `oop`
+
+## Collection
+
+### 15. Array và List khác nhau thế nào?
+
+**Trả lời nhanh:**  
+Array cố định kích thước. `List<T>` thay đổi kích thước linh hoạt.
+
+Tags: `array`, `list`
+
+### 16. Dictionary dùng khi nào?
+
+**Trả lời nhanh:**  
+Khi cần tra cứu nhanh theo key.
+
+```csharp
+scores["An"] = 9;
+```
+
+Tags: `dictionary`, `collection`
+
+### 17. HashSet dùng để làm gì?
+
+**Trả lời nhanh:**  
+Lưu tập phần tử không trùng.
+
+Tags: `hashset`, `collection`
+
+### 18. Queue và Stack khác nhau thế nào?
+
+**Trả lời nhanh:**  
+Queue FIFO: vào trước ra trước. Stack LIFO: vào sau ra trước.
+
+Tags: `queue`, `stack`
+
+### 19. Vì sao không nên sửa collection khi đang foreach?
+
+**Trả lời nhanh:**  
+Có thể gây exception vì enumerator bị thay đổi trong lúc duyệt.
+
+Tags: `foreach`, `collection`
+
+## LINQ
+
+### 20. LINQ là gì?
+
+**Trả lời nhanh:**  
+LINQ là bộ API truy vấn dữ liệu bằng cú pháp C#.
+
+Tags: `linq`, `basic`
+
+### 21. `Where` khác `Select` thế nào?
+
+**Trả lời nhanh:**  
+`Where` lọc phần tử. `Select` biến đổi/chọn dữ liệu.
+
+Tags: `linq`, `where`, `select`
+
+### 22. `FirstOrDefault` và `SingleOrDefault` khác nhau?
+
+**Trả lời nhanh:**  
+`FirstOrDefault` lấy phần tử đầu. `SingleOrDefault` yêu cầu tối đa một phần tử khớp.
+
+Tags: `linq`, `medium`
+
+### 23. Deferred execution là gì?
+
+**Trả lời nhanh:**  
+Query LINQ thường chưa chạy ngay; nó chạy khi được enumerate.
+
+```csharp
+var query = numbers.Where(n => n > 0);
+var list = query.ToList();
+```
+
+Tags: `linq`, `deferred-execution`
+
+### 24. `Any` khác `Count() > 0` thế nào?
+
+**Trả lời nhanh:**  
+`Any` chỉ cần thấy một phần tử là đủ, thường hiệu quả hơn.
+
+Tags: `linq`, `performance`
+
+### 25. `GroupBy` dùng để làm gì?
+
+**Trả lời nhanh:**  
+Gom phần tử theo key.
+
+```csharp
+products.GroupBy(p => p.Category);
+```
+
+Tags: `linq`, `groupby`
+
+## Async/Await
+
+### 26. `async` và `await` làm gì?
+
+**Trả lời nhanh:**  
+Giúp viết code bất đồng bộ theo kiểu đọc như code tuần tự.
+
+Tags: `async`, `await`
+
+### 27. `Task` và `Task<T>` khác nhau?
+
+**Trả lời nhanh:**  
+`Task` không trả kết quả. `Task<T>` trả kết quả kiểu `T`.
+
+Tags: `task`, `async`
+
+### 28. Vì sao tránh `.Result`?
+
+**Trả lời nhanh:**  
+`.Result` block thread và có thể gây deadlock trong app async.
+
+Tags: `async`, `deadlock`
+
+### 29. Khi nào dùng `async void`?
+
+**Trả lời nhanh:**  
+Gần như chỉ dùng cho event handler.
+
+Tags: `async void`, `event`
+
+### 30. Quên `await` gây vấn đề gì?
+
+**Trả lời nhanh:**  
+Code tiếp tục chạy khi task chưa xong; exception cũng khó bắt đúng chỗ.
+
+Tags: `await`, `bug`
+
+## .NET
+
+### 31. SDK khác runtime thế nào?
+
+**Trả lời nhanh:**  
+SDK dùng để build/dev. Runtime chỉ để chạy app đã build.
+
+Tags: `dotnet`, `sdk`, `runtime`
+
+### 32. NuGet là gì?
+
+**Trả lời nhanh:**  
+NuGet là package manager của .NET.
+
+Tags: `nuget`, `package`
+
+### 33. `dotnet restore` làm gì?
+
+**Trả lời nhanh:**  
+Tải/khôi phục package được project tham chiếu.
+
+Tags: `dotnet cli`, `restore`
+
+### 34. `IEnumerable` và `List` khác nhau?
+
+**Trả lời nhanh:**  
+`IEnumerable` chỉ mô tả khả năng duyệt; `List` là collection cụ thể có thể thêm/xóa.
+
+Tags: `ienumerable`, `list`
+
+### 35. `record` dùng khi nào?
+
+**Trả lời nhanh:**  
+Dùng cho data object cần so sánh theo giá trị và cú pháp gọn.
+
+```csharp
+public record UserDto(string Name, int Age);
+```
+
+Tags: `record`, `dto`
+
+## ASP.NET Core
+
+### 36. Middleware là gì?
+
+**Trả lời nhanh:**  
+Middleware là thành phần xử lý request/response trong pipeline.
+
+Tags: `aspnet-core`, `middleware`
+
+### 37. Dependency Injection là gì?
+
+**Trả lời nhanh:**  
+DI cung cấp dependency từ container thay vì class tự tạo trực tiếp.
+
+Tags: `di`, `dependency-injection`
+
+### 38. Minimal API khác Controller thế nào?
+
+**Trả lời nhanh:**  
+Minimal API khai báo endpoint gọn trong code; Controller tổ chức endpoint theo class/action.
+
+Tags: `minimal-api`, `controller`
+
+### 39. DTO dùng để làm gì?
+
+**Trả lời nhanh:**  
+DTO định nghĩa dữ liệu vào/ra API, tránh lộ entity nội bộ.
+
+Tags: `dto`, `api`
+
+### 40. Swagger dùng để làm gì?
+
+**Trả lời nhanh:**  
+Swagger tạo tài liệu và UI thử API.
+
+Tags: `swagger`, `openapi`
+
+## EF Core
+
+### 41. DbContext là gì?
+
+**Trả lời nhanh:**  
+`DbContext` đại diện phiên làm việc với database và theo dõi thay đổi entity.
+
+Tags: `ef-core`, `dbcontext`
+
+### 42. Migration là gì?
+
+**Trả lời nhanh:**  
+Migration lưu thay đổi schema để cập nhật database có kiểm soát.
+
+Tags: `ef-core`, `migration`
+
+### 43. `SaveChanges` làm gì?
+
+**Trả lời nhanh:**  
+Gửi các thay đổi đang track xuống database.
+
+Tags: `ef-core`, `savechanges`
+
+## Unity C#
+
+### 44. `Update` và `FixedUpdate` khác nhau?
+
+**Trả lời nhanh:**  
+`Update` chạy mỗi frame. `FixedUpdate` chạy theo nhịp physics.
+
+Tags: `unity`, `update`, `fixedupdate`
+
+### 45. `[SerializeField]` dùng để làm gì?
+
+**Trả lời nhanh:**  
+Cho phép private field hiện trong Inspector để chỉnh từ Unity Editor.
+
+Tags: `unity`, `serializefield`
+
+## Lỗi thường gặp
+
+- Trả lời định nghĩa quá dài nhưng thiếu ví dụ.
+- Không phân biệt C# với .NET.
+- Nhầm interface với abstract class.
+- Nói async làm mọi thứ nhanh hơn; thực tế async hữu ích nhất cho I/O-bound.
+
+## Từ khóa tìm kiếm
+
+`interview`, `phỏng vấn`, `câu hỏi C#`, `basic C#`, `OOP`, `collection`, `LINQ`, `async await`, `.NET`, `ASP.NET Core`, `EF Core`, `Unity C#`

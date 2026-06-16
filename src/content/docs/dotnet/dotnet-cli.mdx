@@ -1,0 +1,59 @@
+---
+title: ".NET CLI cơ bản"
+description: "Các lệnh dotnet CLI thường dùng để tạo, chạy, build, test, restore và thêm package."
+tags: ["dotnet", "cli", "sdk", "csharp"]
+---
+
+## Ghi nhớ nhanh
+
+`.NET CLI` là bộ lệnh dòng lệnh để tạo, chạy, build và quản lý project .NET.
+Lệnh bắt đầu bằng `dotnet`.
+
+## Cú pháp
+
+| Lệnh | Công dụng |
+| --- | --- |
+| `dotnet new console` | Tạo console app |
+| `dotnet run` | Chạy project |
+| `dotnet build` | Build project |
+| `dotnet test` | Chạy test |
+| `dotnet add package` | Thêm NuGet package |
+| `dotnet restore` | Khôi phục package |
+
+## Ví dụ
+
+```bash
+dotnet new console -n MyApp
+cd MyApp
+dotnet run
+```
+
+```bash
+dotnet add package Newtonsoft.Json
+dotnet restore
+dotnet build
+```
+
+```bash
+dotnet new xunit -n MyApp.Tests
+dotnet test
+```
+
+## Lệnh hay dùng thêm
+
+| Lệnh | Công dụng |
+| --- | --- |
+| `dotnet --info` | Xem SDK/runtime đang cài |
+| `dotnet new list` | Xem template |
+| `dotnet clean` | Xóa output build |
+| `dotnet watch run` | Tự chạy lại khi code đổi |
+
+## Lỗi thường gặp
+
+- Cài runtime nhưng chưa cài SDK.
+- Chạy lệnh ở sai thư mục, không có file `.csproj`.
+- Quên restore package sau khi clone project.
+
+## Từ khóa tìm kiếm
+
+`dotnet cli`, `.NET CLI`, `dotnet new`, `dotnet run`, `dotnet build`, `dotnet test`, `dotnet add package`, `dotnet restore`, `SDK`, `NuGet`

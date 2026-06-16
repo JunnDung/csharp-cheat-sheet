@@ -1,0 +1,68 @@
+---
+title: "Kiểu dữ liệu"
+description: "Bảng tra nhanh kiểu dữ liệu C#, nullable type, var, value type và reference type."
+tags: ["csharp", "data-types", "nullable", "var"]
+---
+
+## Ghi nhớ nhanh
+
+Kiểu dữ liệu cho compiler biết biến lưu loại giá trị nào.
+Dùng `var` khi kiểu bên phải đã rõ. Dùng nullable (`int?`, `string?`) khi giá trị có thể vắng mặt.
+
+## Cú pháp
+
+| Kiểu | Ý nghĩa | Ví dụ |
+| --- | --- | --- |
+| `int` | Số nguyên 32-bit | `int age = 20;` |
+| `long` | Số nguyên lớn | `long views = 9000000000L;` |
+| `float` | Số thực 32-bit | `float x = 1.5f;` |
+| `double` | Số thực mặc định | `double pi = 3.14;` |
+| `decimal` | Tiền tệ, độ chính xác cao | `decimal price = 19.99m;` |
+| `bool` | Đúng/sai | `bool isActive = true;` |
+| `char` | Một ký tự | `char grade = 'A';` |
+| `string` | Chuỗi | `string name = "An";` |
+| `object` | Kiểu gốc của mọi kiểu | `object value = 123;` |
+| `var` | Suy luận kiểu | `var total = 10;` |
+| `int?` | Số nguyên có thể null | `int? score = null;` |
+| `string?` | Chuỗi có thể null | `string? email = null;` |
+
+```csharp
+int count = 10;
+decimal money = 150000.5m;
+bool done = false;
+string title = "C#";
+```
+
+## Ví dụ
+
+```csharp
+var name = "Dung"; // string
+var age = 20;      // int
+
+int? score = null;
+Console.WriteLine(score ?? 0);
+```
+
+## Value type vs Reference type
+
+| Nhóm | Ví dụ | Ghi nhớ |
+| --- | --- | --- |
+| Value type | `int`, `bool`, `double`, `struct` | Biến giữ trực tiếp giá trị |
+| Reference type | `string`, `object`, `class`, `List<T>` | Biến giữ tham chiếu tới object |
+
+```csharp
+int a = 10;
+int b = a;
+b = 20; // a vẫn là 10
+```
+
+## Lỗi thường gặp
+
+- Dùng `double` cho tiền; nên dùng `decimal`.
+- Quên hậu tố `m` khi gán `decimal`.
+- Lạm dụng `object` làm mất type safety.
+- Dùng nullable nhưng không kiểm tra `null`.
+
+## Từ khóa tìm kiếm
+
+`data type`, `kiểu dữ liệu`, `int`, `long`, `decimal`, `bool`, `char`, `string`, `object`, `var`, `nullable`, `value type`, `reference type`

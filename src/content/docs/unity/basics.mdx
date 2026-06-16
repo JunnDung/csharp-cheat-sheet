@@ -1,0 +1,141 @@
+---
+title: "Unity C# cơ bản"
+description: "Các API C# hay dùng trong Unity: MonoBehaviour, Start, Update, Rigidbody, Collider, Instantiate, Destroy và Coroutine."
+tags: ["csharp", "unity", "monobehaviour", "game"]
+---
+
+## Ghi nhớ nhanh
+
+Unity dùng C# script gắn lên GameObject.
+Các method như `Start`, `Update`, `FixedUpdate` được Unity gọi theo vòng đời game.
+
+## Cú pháp
+
+```csharp
+using UnityEngine;
+
+public class Player : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Start()
+    {
+        Debug.Log("Ready");
+    }
+
+    void Update()
+    {
+        float x = Input.GetAxis("Horizontal");
+        transform.Translate(Vector3.right * x * speed * Time.deltaTime);
+    }
+}
+```
+
+## Bảng tra nhanh
+
+| API | Ghi nhớ |
+| --- | --- |
+| `MonoBehaviour` | Base class cho Unity script |
+| `Start` | Chạy một lần khi object bắt đầu |
+| `Update` | Chạy mỗi frame |
+| `FixedUpdate` | Chạy theo physics tick |
+| `[SerializeField]` | Hiện private field trong Inspector |
+| `GameObject` | Object trong scene |
+| `Transform` | Vị trí, xoay, scale |
+| `Rigidbody` | Physics body |
+| `Collider` | Vùng va chạm |
+| `Instantiate` | Tạo object |
+| `Destroy` | Xóa object |
+| Coroutine | Chạy logic theo thời gian |
+
+## Snippets
+
+### Player movement 2D
+
+```csharp
+public class PlayerMove2D : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Update()
+    {
+        Vector2 input = new(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        transform.Translate(input.normalized * speed * Time.deltaTime);
+    }
+}
+```
+
+### Player movement 3D
+
+```csharp
+public class PlayerMove3D : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Update()
+    {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+        Vector3 move = new(h, 0f, v).normalized;
+        transform.Translate(move * speed * Time.deltaTime);
+    }
+}
+```
+
+### Jump
+
+```csharp
+public class Jump : MonoBehaviour
+{
+    [SerializeField] private float force = 6f;
+    private Rigidbody rb = null!;
+
+    void Awake() => rb = GetComponent<Rigidbody>();
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            rb.AddForce(Vector3.up * force, ForceMode.Impulse);
+        }
+    }
+}
+```
+
+### Health system đơn giản
+
+```csharp
+public class Health : MonoBehaviour
+{
+    [SerializeField] private int maxHealth = 100;
+    private int currentHealth;
+
+    void Awake() => currentHealth = maxHealth;
+
+    public void TakeDamage(int damage)
+    {
+        currentHealth -= damage;
+        if (currentHealth <= 0) Destroy(gameObject);
+    }
+}
+```
+
+### Coroutine
+
+```csharp
+IEnumerator SpawnAfterDelay(GameObject prefab)
+{
+    yield return new WaitForSeconds(2f);
+    Instantiate(prefab, transform.position, Quaternion.identity);
+}
+```
+
+## Lỗi thường gặp
+
+- Di chuyển physics trong `Update` thay vì `FixedUpdate`.
+- Quên nhân `Time.deltaTime` khiến tốc độ phụ thuộc FPS.
+- Gọi `GetComponent` liên tục trong `Update`.
+
+## Từ khóa tìm kiếm
+
+`Unity C#`, `MonoBehaviour`, `Start`, `Update`, `FixedUpdate`, `SerializeField`, `GameObject`, `Transform`, `Rigidbody`, `Collider`, `Instantiate`, `Destroy`, `Coroutine`, `unity movement`, `di chuyển nhân vật`

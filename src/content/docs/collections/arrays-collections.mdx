@@ -1,0 +1,71 @@
+---
+title: "Mảng và Collection"
+description: "Array, List, Dictionary, HashSet, Queue, Stack và các thao tác collection thường dùng."
+tags: ["csharp", "array", "list", "dictionary", "collection"]
+---
+
+## Ghi nhớ nhanh
+
+Array có kích thước cố định. `List<T>` linh hoạt hơn và dùng rất thường xuyên.
+Chọn collection theo cách truy cập dữ liệu.
+
+## Cú pháp
+
+| Collection | Công dụng | Ví dụ |
+| --- | --- | --- |
+| Array | Danh sách cố định | `int[] nums = { 1, 2 };` |
+| `List<T>` | Danh sách thay đổi kích thước | `new List<string>()` |
+| `Dictionary<TKey,TValue>` | Tra cứu theo key | `users["id"]` |
+| `HashSet<T>` | Tập không trùng | `new HashSet<int>()` |
+| `Queue<T>` | Vào trước ra trước | `Enqueue`, `Dequeue` |
+| `Stack<T>` | Vào sau ra trước | `Push`, `Pop` |
+
+## Ví dụ
+
+```csharp
+int[] numbers = { 1, 2, 3 };
+Console.WriteLine(numbers[0]);
+```
+
+```csharp
+var names = new List<string> { "An", "Binh" };
+names.Add("Chi");
+names.Remove("An");
+Console.WriteLine(names.Count);
+```
+
+```csharp
+var scores = new Dictionary<string, int>
+{
+    ["An"] = 9,
+    ["Binh"] = 8
+};
+
+Console.WriteLine(scores["An"]);
+```
+
+```csharp
+var uniqueIds = new HashSet<int> { 1, 2, 2 };
+Console.WriteLine(uniqueIds.Contains(2));
+```
+
+## Thao tác thường dùng
+
+| Thao tác | Ví dụ |
+| --- | --- |
+| `Add` | `list.Add("new")` |
+| `Remove` | `list.Remove("old")` |
+| `Contains` | `list.Contains("An")` |
+| `Count` | `list.Count` |
+| `Clear` | `list.Clear()` |
+| `Sort` | `list.Sort()` |
+
+## Lỗi thường gặp
+
+- Truy cập index ngoài phạm vi array/list.
+- Dùng `Dictionary[key]` khi key chưa tồn tại; nên kiểm tra `ContainsKey`.
+- Nhầm `Queue` với `Stack`.
+
+## Từ khóa tìm kiếm
+
+`array`, `mảng`, `collection`, `List`, `Dictionary`, `HashSet`, `Queue`, `Stack`, `Add`, `Remove`, `Contains`, `Count`, `Sort`

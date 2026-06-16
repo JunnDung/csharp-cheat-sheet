@@ -1,0 +1,82 @@
+---
+title: "File I/O"
+description: "Đọc file, ghi file, append file, kiểm tra file tồn tại và đọc ghi JSON bằng System.Text.Json."
+tags: ["csharp", "file-io", "json", "system-text-json"]
+---
+
+## Ghi nhớ nhanh
+
+File I/O dùng namespace `System.IO`.
+Với JSON hiện đại, ưu tiên `System.Text.Json`.
+
+## Cú pháp
+
+```csharp
+using System.IO;
+
+string text = File.ReadAllText("note.txt");
+File.WriteAllText("note.txt", "Hello");
+File.AppendAllText("note.txt", "\nMore");
+```
+
+## Ví dụ
+
+### Đọc file
+
+```csharp
+if (File.Exists("note.txt"))
+{
+    string content = File.ReadAllText("note.txt");
+    Console.WriteLine(content);
+}
+```
+
+### Ghi và append file
+
+```csharp
+File.WriteAllText("log.txt", "Start");
+File.AppendAllText("log.txt", "\nDone");
+```
+
+### Async file
+
+```csharp
+await File.WriteAllTextAsync("data.txt", "Hello");
+string data = await File.ReadAllTextAsync("data.txt");
+```
+
+### Đọc/ghi JSON
+
+```csharp
+using System.Text.Json;
+
+var user = new User("An", 20);
+string json = JsonSerializer.Serialize(user);
+File.WriteAllText("user.json", json);
+
+string saved = File.ReadAllText("user.json");
+User? loaded = JsonSerializer.Deserialize<User>(saved);
+
+public record User(string Name, int Age);
+```
+
+## Bảng tra nhanh
+
+| Tác vụ | Method |
+| --- | --- |
+| Đọc text | `File.ReadAllText` |
+| Đọc từng dòng | `File.ReadAllLines` |
+| Ghi đè | `File.WriteAllText` |
+| Ghi thêm | `File.AppendAllText` |
+| Kiểm tra tồn tại | `File.Exists` |
+| Xóa file | `File.Delete` |
+
+## Lỗi thường gặp
+
+- Đường dẫn sai vì chạy app từ thư mục khác.
+- Quên xử lý file không tồn tại.
+- Deserialize JSON nhưng property không khớp tên.
+
+## Từ khóa tìm kiếm
+
+`File I/O`, `đọc file`, `ghi file`, `append file`, `File.Exists`, `ReadAllText`, `WriteAllText`, `System.Text.Json`, `JSON`

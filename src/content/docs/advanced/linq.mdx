@@ -1,0 +1,77 @@
+---
+title: "LINQ"
+description: "Tra nhanh LINQ C#: Where, Select, OrderBy, FirstOrDefault, Any, GroupBy, Distinct, Take và Skip."
+tags: ["csharp", "linq", "query", "collection"]
+---
+
+## Ghi nhớ nhanh
+
+LINQ giúp truy vấn collection bằng cú pháp ngắn, đọc được.
+Hầu hết method trả về query; chỉ chạy khi enumerate bằng `foreach`, `ToList`, `Count`...
+
+## Dataset mẫu
+
+```csharp
+public record Product(string Name, decimal Price, string Category);
+
+var products = new List<Product>
+{
+    new Product("Mouse", 150000, "Tech"),
+    new Product("Keyboard", 400000, "Tech"),
+    new Product("Book", 90000, "Education")
+};
+```
+
+## Cú pháp
+
+| Method | Dùng để làm gì | Ví dụ |
+| --- | --- | --- |
+| `Where` | Lọc | `products.Where(p => p.Price > 100000)` |
+| `Select` | Chọn/biến đổi | `products.Select(p => p.Name)` |
+| `OrderBy` | Sắp xếp tăng | `products.OrderBy(p => p.Price)` |
+| `ThenBy` | Sắp xếp phụ | `.ThenBy(p => p.Name)` |
+| `FirstOrDefault` | Lấy phần tử đầu hoặc default | `products.FirstOrDefault()` |
+| `SingleOrDefault` | Lấy đúng một hoặc default | `products.SingleOrDefault(p => p.Name == "Book")` |
+| `Any` | Có phần tử nào không | `products.Any(p => p.Price > 0)` |
+| `All` | Tất cả có đúng không | `products.All(p => p.Price > 0)` |
+| `Count` | Đếm | `products.Count()` |
+| `Sum` | Tính tổng | `products.Sum(p => p.Price)` |
+| `GroupBy` | Gom nhóm | `products.GroupBy(p => p.Category)` |
+| `Distinct` | Loại trùng | `numbers.Distinct()` |
+| `Take` | Lấy N phần tử | `products.Take(2)` |
+| `Skip` | Bỏ N phần tử | `products.Skip(2)` |
+
+## Ví dụ
+
+```csharp
+var techNames = products
+    .Where(p => p.Category == "Tech")
+    .OrderBy(p => p.Price)
+    .Select(p => p.Name)
+    .ToList();
+```
+
+```csharp
+Product? book = products.FirstOrDefault(p => p.Name == "Book");
+bool hasCheapItem = products.Any(p => p.Price < 100000);
+decimal total = products.Sum(p => p.Price);
+```
+
+```csharp
+var groups = products.GroupBy(p => p.Category);
+
+foreach (var group in groups)
+{
+    Console.WriteLine($"{group.Key}: {group.Count()}");
+}
+```
+
+## Lỗi thường gặp
+
+- Dùng `SingleOrDefault` khi có thể có nhiều phần tử khớp.
+- Quên `ToList()` khi cần materialize kết quả.
+- Gọi nhiều LINQ trên database mà không để ý query sinh ra.
+
+## Từ khóa tìm kiếm
+
+`LINQ`, `lọc danh sách`, `Where`, `Select`, `OrderBy`, `ThenBy`, `FirstOrDefault`, `SingleOrDefault`, `Any`, `All`, `Count`, `Sum`, `GroupBy`, `Distinct`, `Take`, `Skip`

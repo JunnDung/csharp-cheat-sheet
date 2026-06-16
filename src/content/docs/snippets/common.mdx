@@ -1,0 +1,223 @@
+---
+title: "Snippets thường dùng"
+description: "Các code snippets C# ngắn: đọc input, parse int, duyệt collection, LINQ, JSON, Minimal API và Unity movement."
+tags: ["csharp", "snippets", "quick-reference", "code"]
+---
+
+## Ghi nhớ nhanh
+
+Snippets dùng để copy nhanh và chỉnh theo nhu cầu.
+Ưu tiên mẫu ngắn, dễ hiểu, không phụ thuộc quá nhiều framework.
+
+## Đọc input console
+
+```csharp
+Console.Write("Nhập tên: ");
+string? name = Console.ReadLine();
+Console.WriteLine($"Xin chào {name}");
+```
+
+## Parse int an toàn
+
+```csharp
+Console.Write("Nhập tuổi: ");
+string? input = Console.ReadLine();
+
+if (int.TryParse(input, out int age))
+{
+    Console.WriteLine($"Tuổi: {age}");
+}
+else
+{
+    Console.WriteLine("Tuổi không hợp lệ");
+}
+```
+
+## Duyệt List
+
+```csharp
+var names = new List<string> { "An", "Binh", "Chi" };
+
+foreach (string name in names)
+{
+    Console.WriteLine(name);
+}
+```
+
+## Duyệt Dictionary
+
+```csharp
+var scores = new Dictionary<string, int>
+{
+    ["An"] = 9,
+    ["Binh"] = 8
+};
+
+foreach (var pair in scores)
+{
+    Console.WriteLine($"{pair.Key}: {pair.Value}");
+}
+```
+
+## Sort List
+
+```csharp
+var numbers = new List<int> { 5, 1, 3 };
+numbers.Sort();
+
+var users = new List<User>
+{
+    new("An", 20),
+    new("Binh", 18)
+};
+
+var sortedUsers = users.OrderBy(u => u.Age).ToList();
+
+public record User(string Name, int Age);
+```
+
+## Filter List bằng LINQ
+
+```csharp
+var products = new List<Product>
+{
+    new("Mouse", 150000, "Tech"),
+    new("Book", 90000, "Education")
+};
+
+var techProducts = products
+    .Where(p => p.Category == "Tech")
+    .ToList();
+
+public record Product(string Name, decimal Price, string Category);
+```
+
+## GroupBy
+
+```csharp
+var groups = products.GroupBy(p => p.Category);
+
+foreach (var group in groups)
+{
+    Console.WriteLine(group.Key);
+    foreach (var product in group)
+    {
+        Console.WriteLine(product.Name);
+    }
+}
+```
+
+## Try/catch template
+
+```csharp
+try
+{
+    RunJob();
+}
+catch (InvalidOperationException ex)
+{
+    Console.WriteLine(ex.Message);
+}
+catch (Exception ex)
+{
+    Console.WriteLine($"Unexpected error: {ex.Message}");
+}
+```
+
+## Read/write JSON
+
+```csharp
+using System.Text.Json;
+
+var settings = new AppSettings("Dark", true);
+string json = JsonSerializer.Serialize(settings, new JsonSerializerOptions
+{
+    WriteIndented = true
+});
+
+File.WriteAllText("settings.json", json);
+
+string saved = File.ReadAllText("settings.json");
+AppSettings? loaded = JsonSerializer.Deserialize<AppSettings>(saved);
+
+public record AppSettings(string Theme, bool EnableSearch);
+```
+
+## Minimal API mẫu
+
+```csharp
+var builder = WebApplication.CreateBuilder(args);
+var app = builder.Build();
+
+var todos = new List<Todo>();
+
+app.MapGet("/todos", () => todos);
+app.MapPost("/todos", (Todo todo) =>
+{
+    todos.Add(todo);
+    return Results.Created($"/todos/{todo.Id}", todo);
+});
+
+app.Run();
+
+public record Todo(int Id, string Title, bool Done);
+```
+
+## Unity movement 2D
+
+```csharp
+using UnityEngine;
+
+public class Move2D : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Update()
+    {
+        Vector2 input = new(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+        transform.Translate(input.normalized * speed * Time.deltaTime);
+    }
+}
+```
+
+## Unity movement 3D
+
+```csharp
+using UnityEngine;
+
+public class Move3D : MonoBehaviour
+{
+    [SerializeField] private float speed = 5f;
+
+    void Update()
+    {
+        float h = Input.GetAxisRaw("Horizontal");
+        float v = Input.GetAxisRaw("Vertical");
+        Vector3 move = new(h, 0f, v).normalized;
+        transform.Translate(move * speed * Time.deltaTime);
+    }
+}
+```
+
+## Bảng tra nhanh
+
+| Nhu cầu | Snippet |
+| --- | --- |
+| Nhập console | `Console.ReadLine` |
+| Parse số | `int.TryParse` |
+| Duyệt list | `foreach` |
+| Lọc data | `Where` |
+| Gom nhóm | `GroupBy` |
+| JSON | `JsonSerializer` |
+| API nhỏ | Minimal API |
+| Unity movement | `Update` + `Time.deltaTime` |
+
+## Lỗi thường gặp
+
+- Copy snippet nhưng quên thêm `using`.
+- Dùng snippet demo cho production mà chưa thêm validation/logging.
+- Trong Unity, quên nhân `Time.deltaTime`.
+
+## Từ khóa tìm kiếm
+
+`snippet`, `code mẫu`, `đọc input`, `parse int`, `duyệt List`, `duyệt Dictionary`, `Sort List`, `filter List`, `GroupBy`, `try catch`, `read write JSON`, `Minimal API`, `Unity movement 2D`, `Unity movement 3D`, `di chuyển nhân vật`
