@@ -2,7 +2,8 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
-  site: 'https://csharp-cheat-sheet.local',
+  site: 'https://junndung.github.io',
+  base: '/csharp-cheat-sheet',
   markdown: {
     shikiConfig: {
       themes: {

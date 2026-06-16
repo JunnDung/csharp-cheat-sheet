@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "npm run build && astro preview --host 127.0.0.1 --port 4321",
+    "dev:fast": "astro dev",
     "build": "astro build && pagefind --site dist --output-subdir pagefind",
-    "preview": "astro preview"
+    "preview": "astro preview --host 127.0.0.1 --port 4321"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.35.0",
