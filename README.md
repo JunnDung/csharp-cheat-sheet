@@ -86,6 +86,7 @@ Xem bản build:
 npm run preview
 ```
 
+<<<<<<< HEAD
 ## Deploy
 
 Dự án đã có workflow tại:
@@ -104,6 +105,9 @@ Nếu cần bật Pages lần đầu:
 4. Vào tab `Actions` để theo dõi workflow deploy.
 
 ## Cấu Trúc Thư Mục
+=======
+## Cấu trúc thư mục
+>>>>>>> 63c66d1fac018a8768e9626d1e13153693ce2807
 
 ```txt
 src/content/docs/
